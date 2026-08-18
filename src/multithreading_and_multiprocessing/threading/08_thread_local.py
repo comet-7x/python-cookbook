@@ -1,3 +1,8 @@
+"""线程 · thread-local
+
+同一变量名在不同线程各持各值，跨线程互不串号。
+"""
+
 import threading
 import time
 

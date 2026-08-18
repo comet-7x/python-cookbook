@@ -1,3 +1,8 @@
+"""线程 · 数据竞争
+
+5 个面试官并发累加评分记录数，对比加锁 vs 不加锁的丢失更新量级。
+"""
+
 import threading
 import time
 

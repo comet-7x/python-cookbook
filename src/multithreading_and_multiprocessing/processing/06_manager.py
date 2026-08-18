@@ -1,3 +1,8 @@
+"""进程 · Manager
+
+多进程共享 dict/list：代理 + 服务器进程，适合低频小数据，高频场景慢。
+"""
+
 import os
 import time
 from multiprocessing import Manager, Process

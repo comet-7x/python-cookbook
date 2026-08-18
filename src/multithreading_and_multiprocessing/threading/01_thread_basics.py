@@ -1,3 +1,8 @@
+"""线程 · 创建基础
+
+两种方式创建线程（target 函数 / 继承 Thread 重写 run），start/join 生命周期。
+"""
+
 import threading
 import time
 

@@ -1,3 +1,8 @@
+"""线程 · Event
+
+事件广播：候选人等待面试官到场的单方向信号。
+"""
+
 import threading
 import time
 

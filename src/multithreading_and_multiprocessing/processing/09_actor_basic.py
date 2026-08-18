@@ -1,3 +1,8 @@
+"""进程 · Actor 基础
+
+集中调度中心单点更新状态，彻底避免共享计数器竞争。
+"""
+
 import time
 from multiprocessing import Process, Queue
 

@@ -1,3 +1,8 @@
+"""进程 · Actor 容错
+
+worker 崩溃前向调度中心报丧，系统可恢复而非直接崩掉。
+"""
+
 import os
 import time
 from multiprocessing import Event, Process, Queue

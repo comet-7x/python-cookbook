@@ -1,3 +1,8 @@
+"""进程 · Queue 跨进程通信
+
+生产者-消费者模型：queue 在进程间安全传递数据。
+"""
+
 import multiprocessing as mp
 import os
 from multiprocessing import Process, Queue

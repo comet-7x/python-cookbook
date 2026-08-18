@@ -1,3 +1,8 @@
+"""进程 · 共享单值
+
+Value 共享整数，对比不加锁 / 内置锁 / 外部 Lock 三种方式。
+"""
+
 import os
 from multiprocessing import Lock, Process, Value
 

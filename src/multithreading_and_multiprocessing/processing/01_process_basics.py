@@ -1,3 +1,8 @@
+"""进程 · 创建基础
+
+start/join/is_alive，spawn 下 worker 必须顶层定义（pickle 序列化）。
+"""
+
 import multiprocessing as mp
 import os
 import time

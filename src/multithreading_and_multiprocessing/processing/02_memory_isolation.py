@@ -1,3 +1,8 @@
+"""进程 · 内存隔离
+
+每个子进程是完全独立的内存空间，变量默认互不可见。
+"""
+
 import os
 from multiprocessing import Process, Queue
 

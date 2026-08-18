@@ -1,3 +1,8 @@
+"""线程 · Lock
+
+互斥锁保护面试资源，对照 with 语法糖与 acquire/try/finally 两种写法。
+"""
+
 import threading
 import time
 

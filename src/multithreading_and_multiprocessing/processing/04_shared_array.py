@@ -1,3 +1,8 @@
+"""进程 · 共享数组
+
+多个进程各写自己负责的切片，对比加锁 vs 不加锁的丢失更新。
+"""
+
 import os
 from multiprocessing import Array, Lock, Process
 

@@ -1,3 +1,8 @@
+"""线程 · RLock
+
+可重入锁：同一线程可多次 acquire 不阻塞，防止嵌套调用死锁。
+"""
+
 import threading
 import time
 

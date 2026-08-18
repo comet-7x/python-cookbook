@@ -1,3 +1,8 @@
+"""线程 · Condition
+
+条件等待/通知：面试间独占使用，notify 唤醒所有人后 while 复查保证只有一个能进入。
+"""
+
 import threading
 import time
 

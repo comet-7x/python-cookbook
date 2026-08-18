@@ -1,3 +1,8 @@
+"""线程 · Semaphore
+
+信号量限流：等候大厅同一时刻至多 2 人，超出者阻塞等待。
+"""
+
 import threading
 import time
 

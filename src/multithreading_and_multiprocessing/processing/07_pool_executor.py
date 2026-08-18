@@ -1,3 +1,8 @@
+"""进程 · 进程池
+
+ProcessPoolExecutor / ThreadPoolExecutor / 串行 三者耗时对比，CPU vs I/O 型选池。
+"""
+
 import multiprocessing as mp
 import time
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor, as_completed

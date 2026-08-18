@@ -1,3 +1,8 @@
+"""进程 · 信号
+
+SIGTERM/SIGKILL 终止进程，signal handler 让进程优雅退出。
+"""
+
 import os
 import signal
 import time
