@@ -17,24 +17,25 @@ in numeric order builds a progressively deeper understanding. Design principles:
   reading sequence.
 - **One file, one topic**: every script ships with an
   `if __name__ == "__main__":` demo so it can be run standalone.
-- **Story-driven narrative**: all examples share one business scenario — an
-  *interview system* (candidates, interviewers, assessment workers, a dispatch center,
-  and an HR main process) — so abstract concurrency ideas become concrete and memorable.
+- **Story-driven narrative**: examples that fit a business context (especially the
+  concurrency chapters) share one scenario — an *interview system* (candidates, interviewers,
+  assessment workers, a dispatch center, and an HR main process). Pure-syntax topics
+  (bitwise ops, type casting, etc.) use neutral data rather than forcing a narrative.
 - **Side-by-side comparisons**: contrasting concepts (locked vs unlocked, thread pool vs
   process pool, basic vs robust Actor) are run in the same file so you see the differences
   and the real numbers.
-- **Bilingual**: code comments and documentation come in both Chinese and English.
+- **Bilingual**: documentation is provided in both Chinese and English.
 
 ## Environment
 
 - Python **3.12+**
 - [uv](https://docs.astral.sh/uv/) as the package & project manager
 
-> **Platform note**: examples are written and verified on `macOS` / `Windows` (default
-> `spawn` start method) and `Linux` (default `fork`). Because under `spawn` a child process
-> is communicated with via pickle, worker functions must be defined at module top level and
-> shared objects (Queue/Value/Array/Lock/Pipe) must be created in the parent and passed in
-> via `args` — the code calls this out in comments, and behavior is otherwise portable.
+> **Platform note**: the concurrency examples are written and verified on `macOS` /
+> `Windows` (default `spawn` start method) and `Linux` (default `fork`). Under `spawn` a
+> child process is communicated with via pickle, so worker functions must be defined at
+> module top level and shared objects (Queue/Value/Array/Lock/Pipe) must be created in the
+> parent and passed in via `args` — the code calls this out in comments.
 
 ## Quick Start
 
@@ -42,11 +43,12 @@ in numeric order builds a progressively deeper understanding. Design principles:
 # 1. Install dev dependencies (currently just ruff)
 uv sync --dev
 
-# 2. Run the examples in order
-uv run python multithreading_and_multiprocessing/threading/01_thread_basics.py
-uv run python multithreading_and_multiprocessing/threading/02_race_condition.py
-uv run python multithreading_and_multiprocessing/processing/01_process_basics.py
-uv run python multithreading_and_multiprocessing/processing/07_pool_executor.py
+# 2. Run an example: <chapter>/<NN>_<topic>.py
+uv run python src/getting_started/03_variables.py
+uv run python src/data_types/03_lists.py
+uv run python src/functions/10_decorators.py
+uv run python src/multithreading_and_multiprocessing/threading/01_thread_basics.py
+uv run python src/multithreading_and_multiprocessing/processing/07_pool_executor.py
 ```
 
 ## Repository Layout
@@ -59,15 +61,151 @@ python-cookbook/
 ├── docs/
 │   ├── README_zh.md             # Chinese main document
 │   └── README_en.md             # English main document (this file)
-├── multithreading_and_multiprocessing/
-│   ├── threading/               # Threading lessons (8 examples)
-│   └── processing/              # Multiprocessing lessons (10 examples)
+├── src/                         # All teaching examples (one directory per chapter)
+│   ├── getting_started/         # 1. Getting Started
+│   ├── operators/               # 2. Operators
+│   ├── data_types/              # 3. Data Types
+│   ├── control_flow/            # 4. Control Flow
+│   ├── functions/               # 5. Functions
+│   ├── classes/                 # 6. Classes
+│   ├── modules/                 # 7. Modules (fibonacci_module / sound_package samples)
+│   ├── exceptions/              # 8. Exceptions
+│   ├── files/                   # 9. Files (sample data files)
+│   ├── additions/               # 10. Additions
+│   ├── standard_libraries/      # 11. Standard Libraries (glob_files samples)
+│   ├── user_input/              # 12. User Input
+│   └── multithreading_and_multiprocessing/   # Advanced: concurrency & multiprocessing
+│       ├── threading/           # Threading lessons (8 examples)
+│       └── processing/          # Multiprocessing lessons (10 examples)
 └── temp/                        # Local scratch area (gitignored, not versioned)
 ```
 
 ## Curriculum
 
-### 1. Threads (`threading/`)
+### Part I — Basic Syntax (12 chapters)
+
+> The 12 chapters below cover **basic syntax**, progressing from the very first
+> line to the standard-library tour; the advanced concurrency chapter follows.
+> Every example is self-contained and runnable.
+
+#### 1. Getting Started `src/getting_started/`
+
+| # | File | Topic / what you'll learn |
+| - | ---- | ------------------------- |
+| 01 | `01_python_intro.md` | What is Python: uses and why it's chosen |
+| 02 | `02_python_syntax.md` | Basic syntax: how code runs, indentation, comments |
+| 03 | `03_variables.py` | Variables: naming rules, assignment, inspecting types  |
+
+#### 2. Operators `src/operators/`
+
+| # | File | Topic |
+| - | ---- | ----- |
+| 01 | `01_arithmetic.py` | Arithmetic `+ - * / // % **`  |
+| 02 | `02_bitwise.py` | Bitwise `& \| ^ >> << ~`  |
+| 03 | `03_assignment.py` | Assignment `= += -= /= //= ...`  |
+| 04 | `04_comparison.py` | Comparison `== != > < >= <=`  |
+| 05 | `05_logical.py` | Logical `and or not`  |
+| 06 | `06_identity.py` | Identity `is is not`  |
+| 07 | `07_membership.py` | Membership `in not in`  |
+
+#### 3. Data Types `src/data_types/`
+
+| # | File | Topic |
+| - | ---- | ----- |
+| 01 | `01_numbers.py` | Numbers: int/float/bool, bases, complex  |
+| 02 | `02_strings.py` | Strings: slicing, formatting, common methods  |
+| 03 | `03_lists.py` | Lists: indexing, slicing, methods, comprehensions  |
+| 04 | `04_tuples.py` | Tuples: immutable sequences, unpacking  |
+| 05 | `05_sets.py` | Sets: dedup, union/intersection/difference, set comprehensions  |
+| 06 | `06_dictionaries.py` | Dictionaries: keys/values, access, iteration, comprehensions  |
+| 07 | `07_type_casting.py` | Type casting  |
+
+#### 4. Control Flow `src/control_flow/`
+
+| # | File | Topic |
+| - | ---- | ----- |
+| 01 | `01_if.py` | The `if` statement  |
+| 02 | `02_for.py` | The `for` statement and `range()`  |
+| 03 | `03_while.py` | The `while` statement  |
+| 04 | `04_try.py` | Basic `try` handling  |
+| 05 | `05_break.py` | `break`  |
+| 06 | `06_continue.py` | `continue`  |
+
+#### 5. Functions `src/functions/`
+
+| # | File | Topic |
+| - | ---- | ----- |
+| 01 | `01_definition.py` | Definition: `def` and `return`  |
+| 02 | `02_scopes.py` | Scopes: LEGB, `global` / `nonlocal`  |
+| 03 | `03_default_arguments.py` | Default arguments & the mutable-default pitfall  |
+| 04 | `04_keyword_arguments.py` | Keyword arguments  |
+| 05 | `05_arbitrary_arguments.py` | `*args` / `**kwargs`  |
+| 06 | `06_unpacking_arguments.py` | Unpacking with `*` / `**` at the call site  |
+| 07 | `07_lambda_expressions.py` | Lambda expressions  |
+| 08 | `08_docstrings.py` | Docstrings  |
+| 09 | `09_annotations.py` | Type annotations  |
+| 10 | `10_decorators.py` | Decorators: function wrappers and the `@` syntax  |
+
+#### 6. Classes `src/classes/`
+
+| # | File | Topic |
+| - | ---- | ----- |
+| 01 | `01_definition.py` | Class definition: `class`  |
+| 02 | `02_class_objects.py` | Class objects & class attributes  |
+| 03 | `03_instance_objects.py` | Instance objects & `__init__`  |
+| 04 | `04_method_objects.py` | Method objects  |
+| 05 | `05_class_and_instance_variables.py` | Class attributes vs instance attributes  |
+| 06 | `06_inheritance.py` | Inheritance & `super()`  |
+| 07 | `07_multiple_inheritance.py` | Multiple inheritance & the MRO  |
+
+#### 7. Modules `src/modules/`
+
+| # | File | Topic |
+| - | ---- | ----- |
+| 01 | `01_modules.py` | Modules: `import` (uses the `fibonacci_module.py` sample) |
+| 02 | `02_packages.py` | Packages: `__init__.py` (uses the `sound_package/` sample) |
+
+#### 8. Exceptions `src/exceptions/`
+
+| # | File | Topic |
+| - | ---- | ----- |
+| 01 | `01_handling.py` | Handling: `try/except/else/finally`  |
+| 02 | `02_raising.py` | Raising: `raise` and custom exceptions  |
+
+#### 9. Files `src/files/`
+
+| # | File | Topic |
+| - | ---- | ----- |
+| 01 | `01_reading_writing.py` | Reading & writing: `with` (uses the `candidates.txt` sample) |
+| 02 | `02_file_methods.py` | File object methods: read/write/seek  |
+
+#### 10. Additions `src/additions/`
+
+| # | File | Topic |
+| - | ---- | ----- |
+| 01 | `01_pass.py` | The `pass` statement  |
+| 02 | `02_generators.py` | Generators: `yield` and lazy evaluation  |
+
+#### 11. Standard Libraries `src/standard_libraries/`
+
+| # | File | Topic |
+| - | ---- | ----- |
+| 01 | `01_json.py` | `json` serialization  |
+| 02 | `02_glob.py` | `glob` file wildcards (uses the `glob_files/` samples) |
+| 03 | `03_re.py` | `re` regular expressions  |
+| 04 | `04_math.py` | `math` / `random` / `statistics`  |
+| 05 | `05_datetime.py` | `datetime`  |
+| 06 | `06_zlib.py` | `zlib` compression  |
+
+#### 12. User Input `src/user_input/`
+
+| # | File | Topic |
+| - | ---- | ----- |
+| 01 | `01_input.py` | Terminal input via `input()`  |
+
+### Part II — Advanced: Concurrency & Multiprocessing
+
+#### Threads `src/multithreading_and_multiprocessing/threading/`
 
 | # | File | Topic / what you'll learn |
 | - | ---- | ------------------------- |
@@ -80,7 +218,7 @@ python-cookbook/
 | 07 | `07_condition.py` | `Condition` variables: `wait`/`notify_all`, spurious wakeups, and why slow work must happen outside the lock |
 | 08 | `08_thread_local.py` | `threading.local`: per-thread storage so threads never clobber each other's state |
 
-### 2. Processes (`processing/`)
+#### Processes `src/multithreading_and_multiprocessing/processing/`
 
 | # | File | Topic / what you'll learn |
 | - | ---- | ------------------------- |
@@ -108,15 +246,14 @@ Make sure both `uv run ruff check` and `uv run ruff format --check` pass before 
 
 ## Code & Comment Conventions
 
-- **Numbered teaching order**, **one file one topic**, **story-driven**, **side-by-side
-  comparisons** (full rules in [AGENTS.md](../AGENTS.md)).
+- **Numbered teaching order**, **one file one topic**, **story-driven (where it fits)**,
+  **side-by-side comparisons** (full rules in [AGENTS.md](../AGENTS.md)).
 - **Comment style**: concise, high-signal — explain *why*, not *what*; inline comments are
   at most one sentence. Before keeping a comment, ask: "would a reader misunderstand if I
   deleted it?" If not, delete it.
 
-## Roadmap
+## Status
 
-- This first release focuses on **concurrency & multiprocessing** (the advanced topics).
-  Basic-syntax chapters (iterators, generators, decorators, metaclasses, async, etc.) are
-  planned and will follow the same numbered, scenario-driven style.
+- Current release: both the **advanced topics (concurrency & multiprocessing)** and all
+  **12 basic-syntax chapters** are complete, with every example filled in and runnable.
 - Examples use only the standard library and run on Python 3.12.

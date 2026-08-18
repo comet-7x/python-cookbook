@@ -15,8 +15,10 @@ dev = [
 # 教学代码里含大量中文注释，行宽放宽
 line-length = 100
 target-version = "py312"
-# 教学示例的模块顶层就是脚本本体，不强制按包结构组织
-src = ["multithreading_and_multiprocessing"]
+# 所有教学示例统一放在 src/ 下，按章节建顶层目录
+src = ["src"]
+# 本地试验目录（含克隆的第三方仓库）不参与检查
+exclude = ["temp"]
 
 [tool.ruff.lint]
 # E/W: pycodestyle 基础

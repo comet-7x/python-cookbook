@@ -1,0 +1,60 @@
+"""类 · 方法对象
+
+三种方法：实例方法（self）、类方法（cls）、静态方法（无绑定）
+"""
+
+
+class ScoreBoard:
+    """评分表演示三类方法。"""
+
+    counter = 0  # 用类属性统计创建了几个评分表
+
+    def __init__(self, owner: str):
+        self.owner = owner
+        self.scores: list[int] = []
+        ScoreBoard.counter += 1
+
+    # 实例方法：访问/操作"实例"状态
+    def add(self, score: int) -> None:
+        self.scores.append(score)
+
+    @classmethod
+    def from_batch(cls, records: list[tuple[str, list[int]]]):
+        """类方法：另一种构造入口（"备用构造器"的惯用法）。
+        cls 指向类本身，用 cls(...) 创建可兼容子类。"""
+        boards = []
+        for owner, scores in records:
+            b = cls(owner)
+            b.scores = scores
+            boards.append(b)
+        return boards
+
+    @staticmethod
+    def rank(desc: bool = True) -> str:
+        """静态方法：与实例/类都无关的纯计算，只是"放在类里"的命名空间组织。"""
+        return "从高到低" if desc else "从低到高"
+
+
+def main() -> None:
+    # 实例方法：通过实例调用，self 自动传入
+    board = ScoreBoard("前端组")
+    board.add(88)
+    board.add(95)
+    print(f"{board.owner}: {board.scores}")
+
+    # 类方法：通过类或实例调用都可，cls 是类
+    boards = ScoreBoard.from_batch([("后端组", [90, 85]), ("算法组", [99])])
+    for b in boards:
+        print(f"{b.owner}: {b.scores}")
+    print("共创建评分表:", ScoreBoard.counter)
+
+    # 静态方法
+    print("排序方式:", ScoreBoard.rank())
+
+    # 方法本身就是对象，可以单独引用
+    print(type(board.add))  # <class 'method'>
+    print(type(ScoreBoard.add))  # <class 'function'>
+
+
+if __name__ == "__main__":
+    main()

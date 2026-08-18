@@ -1,0 +1,56 @@
+"""异常 · 抛出异常
+
+raise 的用法、自定义异常类、异常链（from）
+"""
+
+
+class BusinessError(Exception):
+    """业务异常基类：让调用方能区分"业务规则不满足"和"系统故障"。"""
+
+
+class InsufficientQuotaError(BusinessError):
+    """配额不足的业务异常。"""
+
+    def __init__(self, needed: int, remaining: int):
+        super().__init__(f"配额不足: 需要 {needed}, 剩 {remaining}")
+        self.needed = needed
+        self.remaining = remaining
+
+
+def consume_quota(needed: int, remaining: int) -> int:
+    if needed > remaining:
+        raise InsufficientQuotaError(needed, remaining)
+    return remaining - needed
+
+
+def main() -> None:
+    # raise 一个内置异常
+    try:
+        raise ValueError("简历解析失败：缺少必填字段")
+    except ValueError as e:
+        print(f"内置异常: {e}")
+
+    # 自定义异常：按"领域"分层，便于调用方按需捕获
+    try:
+        print(consume_quota(5, 3))  # 这行不会执行
+    except InsufficientQuotaError as e:
+        print(f"业务异常（精准捕获）: {e}, 差额 {e.needed - e.remaining}")
+    except BusinessError:
+        print("业务异常（粗粒度兜底）")
+    except Exception:
+        print("系统级异常 —— 这里应该走告警/日志，而不是静默处理")
+
+    # 异常链：一个异常由另一个异常引发时用 from，保留完整因果
+    print("\n异常链演示：")
+    try:
+        try:
+            int("abc")
+        except ValueError as cause:
+            raise BusinessError("配置解析失败") from cause
+    except BusinessError as e:
+        print(f"业务侧看到: {e}")
+        print(f"根因（__cause__）: {type(e.__cause__).__name__}: {e.__cause__}")
+
+
+if __name__ == "__main__":
+    main()
