@@ -1,0 +1,24 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python bytecode
+__pycache__/
+*.pyc
+*.pyo
+
+# Tool caches
+.ruff_cache/
+.mypy_cache/
+.pytest_cache/
+
+# Local personal drafts / Experimental table of contents
+/draft/
+/poc/
+/temp/
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/

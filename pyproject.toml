@@ -1,0 +1,36 @@
+[project]
+name = "python-cookbook"
+version = "0.1.0"
+description = "Python 教学代码示例"
+requires-python = ">=3.12"
+# 教学代码不依赖第三方库，这里仅声明 dev 工具
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "ruff>=0.12.0",
+]
+
+[tool.ruff]
+# 教学代码里含大量中文注释，行宽放宽
+line-length = 100
+target-version = "py312"
+# 教学示例的模块顶层就是脚本本体，不强制按包结构组织
+src = ["multithreading_and_multiprocessing"]
+
+[tool.ruff.lint]
+# E/W: pycodestyle 基础
+# F: pyflakes（未用变量/导入等）
+# I: import 排序
+# B: bugbear（常见易错模式）
+# UP: 现代语法建议
+# SIM: 简化建议
+# C4: 容器/推导式
+select = ["E", "W", "F", "I", "B", "UP", "SIM", "C4"]
+# E501 行宽交给 ruff format 处理，lint 阶段不重复报
+ignore = ["E501"]
+
+[tool.ruff.format]
+# 行宽继承顶层 line-length
+quote-style = "double"
+indent-style = "space"
