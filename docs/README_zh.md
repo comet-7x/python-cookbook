@@ -33,12 +33,15 @@
 
 ## 快速开始
 
+没装过 Python / uv？先读 [安装与运行指南](../src/getting_started/02_install_and_run.md)。
+
 ```bash
-# 1. 安装开发依赖（当前仅 ruff）
+# 0. 克隆并安装开发依赖（当前仅 ruff）
+git clone https://github.com/comet-7x/python-cookbook.git && cd python-cookbook
 uv sync --dev
 
-# 2. 运行示例：<章节目录>/<编号>_<主题>.py
-uv run python src/getting_started/03_variables.py
+# 1. 运行示例：<章节目录>/<编号>_<主题>.py
+uv run python src/getting_started/04_variables.py
 uv run python src/data_types/03_lists.py
 uv run python src/functions/10_decorators.py
 uv run python src/multithreading_and_multiprocessing/threading/01_thread_basics.py
@@ -85,8 +88,9 @@ python-cookbook/
 | 编号 | 文件 | 主题 / 你将学到 |
 | ---- | ---- | -------------- |
 | 01 | `01_python_intro.md` | 什么是 Python：用途与选型理由 |
-| 02 | `02_python_syntax.md` | 基本语法：执行方式、缩进、注释 |
-| 03 | `03_variables.py` | 变量：命名规则、赋值、类型查看 |
+| 02 | `02_install_and_run.md` | 安装与运行：装 Python/uv、跑第一个示例、本仓库怎么读 |
+| 03 | `03_python_syntax.md` | 基本语法：执行方式、缩进、注释 |
+| 04 | `04_variables.py` | 变量：命名规则、赋值、类型查看 |
 
 #### 2. 运算符 `src/operators/`
 

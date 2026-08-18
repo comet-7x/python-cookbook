@@ -39,12 +39,15 @@ in numeric order builds a progressively deeper understanding. Design principles:
 
 ## Quick Start
 
+New to Python / uv? Start with the [Install & Run guide](../src/getting_started/02_install_and_run.md).
+
 ```bash
-# 1. Install dev dependencies (currently just ruff)
+# 0. Clone and install dev dependencies (currently just ruff)
+git clone https://github.com/comet-7x/python-cookbook.git && cd python-cookbook
 uv sync --dev
 
-# 2. Run an example: <chapter>/<NN>_<topic>.py
-uv run python src/getting_started/03_variables.py
+# 1. Run an example: <chapter>/<NN>_<topic>.py
+uv run python src/getting_started/04_variables.py
 uv run python src/data_types/03_lists.py
 uv run python src/functions/10_decorators.py
 uv run python src/multithreading_and_multiprocessing/threading/01_thread_basics.py
@@ -93,8 +96,9 @@ python-cookbook/
 | # | File | Topic / what you'll learn |
 | - | ---- | ------------------------- |
 | 01 | `01_python_intro.md` | What is Python: uses and why it's chosen |
-| 02 | `02_python_syntax.md` | Basic syntax: how code runs, indentation, comments |
-| 03 | `03_variables.py` | Variables: naming rules, assignment, inspecting types  |
+| 02 | `02_install_and_run.md` | Install & run: set up Python/uv, run the first example, how to read this repo |
+| 03 | `03_python_syntax.md` | Basic syntax: how code runs, indentation, comments |
+| 04 | `04_variables.py` | Variables: naming rules, assignment, inspecting types |
 
 #### 2. Operators `src/operators/`
 

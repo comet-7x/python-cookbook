@@ -45,11 +45,16 @@ Topic-based · Progressive · Self-contained · Story-driven
 
 ## 快速开始 / Quick Start
 
+> 没装过 Python / uv？先读 [安装与运行指南](src/getting_started/02_install_and_run.md) /
+> New to Python/uv? Start with the [Install & Run guide](src/getting_started/02_install_and_run.md).
+
 ```bash
-# 安装依赖 / Install dev dependencies
+# 克隆并安装依赖 / Clone & install dev dependencies
+git clone https://github.com/comet-7x/python-cookbook.git && cd python-cookbook
 uv sync --dev
 
 # 运行示例（src/<章节目录>/<编号>）/ Run examples
+uv run python src/getting_started/04_variables.py
 uv run python src/data_types/03_lists.py
 uv run python src/functions/10_decorators.py
 uv run python src/multithreading_and_multiprocessing/threading/01_thread_basics.py
