@@ -65,5 +65,7 @@ uv run python src/multithreading_and_multiprocessing/threading/01_thread_basics.
 
 ---
 
-> **注释风格 / Comment style**: 简洁高效，只解释「为什么」，不解释「是什么」。
-> Concise & high-signal: explain *why*, not *what*.
+> **注释风格 / Comment style**: 删掉无信息的，保留学习者需要的；第一读者是零基础、
+> 单独读本文件的人，拿不准时留。
+> Drop the noise, keep what a zero-basis reader learning from this file alone needs
+> — when in doubt, keep it.

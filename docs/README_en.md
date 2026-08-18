@@ -248,9 +248,11 @@ Make sure both `uv run ruff check` and `uv run ruff format --check` pass before 
 
 - **Numbered teaching order**, **one file one topic**, **story-driven (where it fits)**,
   **side-by-side comparisons** (full rules in [AGENTS.md](../AGENTS.md)).
-- **Comment style**: concise, high-signal — explain *why*, not *what*; inline comments are
-  at most one sentence. Before keeping a comment, ask: "would a reader misunderstand if I
-  deleted it?" If not, delete it.
+- **Comment style**: drop the noise, keep what learners need. The primary reader is a
+  zero-basis person reading this one file alone — expected output (`# 255`), per-symbol
+  semantics (`# intersection {张三}`), comparison anchors, and hidden gotchas all stay.
+  Before deleting, ask: "would I get stuck if I deleted this?" If yes, keep it;
+  when in doubt, keep it.
 
 ## Status
 
