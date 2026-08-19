@@ -15,7 +15,7 @@
 import datetime  # 引入标准库 datetime 工具箱（import 第 7 章细讲）
 
 
-def schedule_room(room: str, date: str = None) -> str:
+def schedule_room(room: str, date: str | None = None) -> str:
     # date=None 再在函数内转成当天，这是处理"默认=当前时间"的正确姿势
     if date is None:
         # date.today() 取今天日期，.isoformat() 转成 '2026-08-18' 这样的字符串
@@ -30,7 +30,7 @@ def buggy_add_skill(skill: str, applied: list = []):  # noqa: B006 故意演示�
     return applied
 
 
-def good_add_skill(skill: str, applied: list = None):
+def good_add_skill(skill: str, applied: list | None = None):
     if applied is None:
         applied = []
     applied.append(skill)
@@ -60,7 +60,7 @@ if __name__ == "__main__":
 # Q2（破坏）：改完再跑，回答两个小问：
 #    a. 把 L29（buggy 里的）`applied.append(skill)` 注释掉 —— buggy 三次都打印 []，
 #       列表还共享吗？（区别在打印还是共享？）
-#    b. 把 L33 good_add_skill 的默认 `applied: list = None` 改回 `= []` ——
+#    b. 把 L33 good_add_skill 的默认 `applied: list | None = None` 改回 `= []` ——
 #       「正确写法」两行输出从 ['Python']/['SQL'] 变成什么？
 # Q3（连接）：默认值只在 def 执行时算一次——那"把参数原样打包成元组/字典"
 #    的 *args/**kwargs 是怎么收集实参的？见 functions/05_arbitrary_arguments.py。

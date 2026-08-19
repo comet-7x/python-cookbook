@@ -65,8 +65,9 @@ def main() -> None:
 
     # 下面的类会让 MRO 产生矛盾（SubB 要在 MixA 前，但 MixA 的 MRO 要求 MixA 在 SubB 前）
     try:
-
-        class Conflict(SubB, MixA):
+        # 类型检查器能静态看出这个 MRO 矛盾并报错——它说得对，这正是本例要演示的，
+        # 所以标注 ignore 告诉它"我故意的"，把红去掉但代码原样保留
+        class Conflict(SubB, MixA):  # pyright: ignore[reportGeneralTypeIssues]
             pass
     except TypeError as e:
         print("MRO 冲突确实会报 TypeError:", e)

@@ -38,7 +38,9 @@ def main() -> None:
         return base_salary + bonus
 
     try:
-        add_bonus("三万")  # 传 str 当 int：注解不会阻止
+        # 本章的核心演示：注解在运行时不强制。ignore 只是让静态检查器闭嘴，
+        # 它并不改变运行结果——下一行照样会炸出 TypeError，这就是"注解不是保险"的证据
+        add_bonus("三万")  # pyright: ignore[reportArgumentType]  # 传 str 当 int：注解不会阻止
     except TypeError as e:
         print(f"  运行到加法才炸: {e}")
 
@@ -69,7 +71,7 @@ if __name__ == "__main__":
 # Q2（破坏）：改完再跑，回答两个小问：
 #    a. 把 L34 的 `calc_offer("李四", 35000, "P7", [...])` 改成
 #       `calc_offer("李四", 35000, 7)` —— 输出 dict 的 level 变成什么？报错了吗？
-#    b. 把 L59 的 `validate(...)` 改成 `validate()`（不传任何实参）——
+#    b. 把 L61 的 `validate(...)` 改成 `validate()`（不传任何实参）——
 #       末尾那行「base_salary 类型不符」还在吗？（validate 靠什么才能核对类型）
 # Q3（连接）：__annotations__ 能存注解；__doc__ 能存文档——
 #    装饰器靠的则是 __name__/__doc__ 的"保留"，见 functions/10_decorators.py 的 wraps。

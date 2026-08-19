@@ -46,7 +46,8 @@ def main() -> None:
     divide(10, 0)
 
     print("divide('a', 2)")
-    divide("a", 2)  # TypeError 被捕获
+    # 故意传字符串：检查器静态就能看出不对，这里要的正是运行时那个被捕获的 TypeError
+    divide("a", 2)  # pyright: ignore[reportArgumentType]  # TypeError 被捕获
 
     # 精确定位：尽量捕获具体异常而不是裸 except / except Exception
     # 裸捕获 = except: 后面不写任何异常名；它会把 KeyboardInterrupt

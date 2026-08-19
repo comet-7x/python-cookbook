@@ -20,7 +20,10 @@ class Employee:
         self.name = name
         self.level = level
 
-    def salary(self) -> int:
+    def salary(self) -> float:
+        # 标注 float 而不是 int：子类可能返回小数（见 Engineer 的 *1.1）。
+        # 子类重写时返回类型不能比父类更宽，父类先留出余地才不会打架；
+        # 另外类型系统里 float 本来就接受 int，这里 return 整数完全合法
         level_map = {"P5": 20000, "P6": 30000, "P7": 45000}
         return level_map.get(self.level, 15000)
 
@@ -38,7 +41,7 @@ class Engineer(Employee):
         super().__init__(name, level)
         self.stack = stack
 
-    def salary(self) -> int:
+    def salary(self) -> float:
         # 方法重写（override）：复用父类逻辑再叠加
         # 写法显式点名父类，等价于 super().salary()；super() 更常用
         # （不写死父类名，多重继承时不会出错，07 细讲）
@@ -52,7 +55,8 @@ class Manager(Employee):
         super().__init__(name, level)
         self.team_size = team_size
 
-    def salary(self) -> int:
+    def salary(self) -> float:
+        # 标注 float 只是"不小于"的承诺；运行时这里是整数加法，真跑出来仍是 int（55,000 无小数点）
         return super().salary() + self.team_size * 2000  # super().salary 即 Employee.salary
 
 
@@ -77,7 +81,7 @@ if __name__ == "__main__":
 # ═══════════ 运行后思考（答案都在上面的输出里，2 分钟） ═══════════
 # Q1（预测）：运行前，三个人的月薪各是多少？Engineer 的 33,000.0 为什么
 #    带小数点而 Manager 的 55,000 不带？对照输出核对。
-# Q2（破坏）：把 L56 的 `super().salary() + self.team_size * 2000` 改成
+# Q2（破坏）：把 L60 的 `super().salary() + self.team_size * 2000` 改成
 #    `self.team_size * 1000` 再跑，Manager 月薪变成多少？（提示：父类 45,000
 #    没有了，只剩团队系数 5*1000=5,000）
 # Q3（连接）：下一节 07_multiple_inheritance.py 里 Manager 这种"只继承一个父类"

@@ -113,9 +113,27 @@ src/multithreading_and_multiprocessing/      并发与多进程（高级主题�
 ## 常用命令
 
 ```bash
-uv sync --dev              # 安装开发依赖（当前仅 ruff）
+uv sync --dev              # 安装开发依赖（ruff + pyright）
 uv run ruff check --fix .  # 代码检查 + 自动修复
 uv run ruff format .       # 格式化（line-length 100，适配中文注释）
+uv run pyright             # 类型检查（与编辑器里的 Pylance 同源同配置）
 ```
 
-改动代码后，提交前请确保 `ruff check` 与 `ruff format --check` 均通过。
+改动代码后，提交前请确保 `ruff check`、`ruff format --check`、`pyright` 三项均通过。
+
+### 关于类型检查的红线
+
+编辑器里的 Pylance 和命令行的 `pyright` 是同一个引擎，配置统一写在
+`pyproject.toml` 的 `[tool.pyright]`（`typeCheckingMode = "standard"`），
+所以「IDE 爆红但命令行全绿」不应该出现；若出现，先检查 VS Code 选中的
+解释器是不是本项目的 `.venv`。
+
+本仓库有一类特殊情况：**故意写错的反面教材**（如 09_annotations 传 str 当 int
+演示"注解不强制"、07_multiple_inheritance 演示 MRO 冲突）。这些代码是对的，
+红的是教学意图。处理原则：
+
+- **不要为了消红而改掉演示代码**——那会毁掉这一课。
+- 在该行加 `# pyright: ignore[具体规则名]`，并用注释写明"为什么是故意的"。
+- 只在整篇都围绕该行为时才用文件级 `# pyright: 规则名=false`（如 01_definition
+  整篇讲动态挂属性），且必须同时写明正式项目里应该怎么写。
+- 严禁裸 `# type: ignore` 或全局关规则——那是把真 bug 一起藏起来。

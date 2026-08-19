@@ -10,13 +10,17 @@ worker 崩溃前向调度中心报丧，系统可恢复而非直接崩掉。
      （kill -9、段错误、OOM killer 直接杀进程，没机会执行报丧代码）
   3. 能解释调度中心 `task_queue.get(timeout=0.5)` 为什么要带超时：
      不带超时在什么情况下会死等（所有 worker 已退场但 stop_event 未置位）
-  4. 能读懂最后的汇总输出，并预判去掉"模拟崩溃"（改 L38 条件）后
+  4. 能读懂最后的汇总输出，并预判去掉"模拟崩溃"（改 L42 条件）后
      status 与 crashed_workers 会变成什么
 """
 
 import os
 import time
 from multiprocessing import Event, Process, Queue
+
+# multiprocessing.Event 其实是个"工厂函数"（调用它才造出事件对象），不是类，
+# 所以只能写 Event() 造对象、不能拿它当类型标注。真正的类在 synchronize 里
+from multiprocessing.synchronize import Event as EventType
 
 # 消息统一编码为 (类型, worker_id, 载荷)，Actor 只需解析一次
 REGISTER_SIGNAL = "REGISTER"
@@ -57,7 +61,7 @@ def interviewer_process(
 
 
 # 具备容错监控的 Actor（调度中心）
-def dispatch_center(task_queue: Queue, result_queue: Queue, stop_event: Event):
+def dispatch_center(task_queue: Queue, result_queue: Queue, stop_event: EventType):
     total_count = 0
     active_workers = {}  # {worker_id: pid}
     crashed_workers = []
@@ -150,7 +154,7 @@ if __name__ == "__main__":
 # ═══════════ 运行后思考（答案都在上面的输出里，2 分钟） ═══════════
 # Q1（预测）：运行前预测——"最终汇总结果"会等于 4×30000=120000 吗？
 #    如果不等，少的部分对应崩溃进程 2 处理到第几个候选人时挂的？"运行状态"呢？
-# Q2（破坏）：把 L38 的 `worker_id == 2` 改成 `worker_id == 9` 再跑：
+# Q2（破坏）：把 L42 的 `worker_id == 2` 改成 `worker_id == 9` 再跑：
 #    "运行状态"变成什么？"崩溃的考察进程"列表还是 [2] 吗？
 # Q3（连接）：processing 章到此闭环：01-08 是单进程工具，09-10 是集群架构。
 #    回看全书：线程（GIL 下并发）、进程（真并行）、共享对象（锁）、

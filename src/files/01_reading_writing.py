@@ -48,6 +48,7 @@ def read_sample(path: Path) -> list[str]:
     lines = SAMPLE.read_text(encoding="utf-8").splitlines()
     # {x!r} 用 repr 显示：能看到引号和隐藏字符
     print(f"共 {len(lines)} 行, 首行 = {lines[0]!r}")
+    return lines  # 函数签名承诺了 -> list[str]，就得真把它交出去（本例调用方没用，但契约要守）
 
 
 def write_demo(path: Path) -> None:
@@ -80,7 +81,7 @@ if __name__ == "__main__":
 # ═══════════ 运行后思考（答案都在上面的输出里，2 分钟） ═══════════
 # Q1（预测）：运行前你能预测"前 4 个字节"那一行会打印成什么吗？
 #    b'\xe8\xbf\x99\xe6' 解码成 '这?' —— 为什么中文字会被截断、补出个 ?
-# Q2（破坏）：把 L58 的 "a" 改成 "w" 再跑，"内容"里少了几行？为什么
+# Q2（破坏）：把 L59 的 "a" 改成 "w" 再跑，"内容"里少了几行？为什么
 #    只剩"第二行"？（提示：w 是"覆盖"，第二次 open 会把上一行清掉）
 # Q3（连接）：这里用 Path 写死读一个文件；若目录下有一堆
 #    report_*.txt 想逐个读呢？通配符批量找文件见

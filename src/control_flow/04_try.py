@@ -49,7 +49,8 @@ if __name__ == "__main__":
 
     print(parse("3.14"))
     print(parse("abc"))
-    print(parse(None))
+    # 故意传 None 触发 TypeError 分支；检查器会提前警告"类型不符"，这里就是要看它运行时炸
+    print(parse(None))  # pyright: ignore[reportArgumentType]
 
     # 用 Exception 兜底（谨慎：会吞掉 KeyboardInterrupt 之外的所有错）；
     # 生产代码应捕获具体异常，否则会把本应暴露的 bug 藏起来

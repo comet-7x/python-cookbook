@@ -49,6 +49,9 @@ def retry(times: int):
                 except Exception as e:
                     last_err = e
                     print(f"  第 {attempt} 次失败: {e}")
+            # times >= 1 时循环必然执行过，last_err 一定已被赋值；
+            # assert 把这个前提写给类型检查器看，否则它认为 last_err 可能还是 None
+            assert last_err is not None
             raise last_err  # raise 主动抛出异常（第 8 章细讲）：重试都失败后把最后一次错误抛给调用方
 
         return wrapper
@@ -87,9 +90,9 @@ if __name__ == "__main__":
 #    运行前预测：flaky_call 的 3 次执行里，哪几次打印「耗时」行（提示：trace 在
 #    retry 的哪一层、异常发生时 trace 的代码还没跑到 print）。
 # Q2（破坏）：改完再跑，回答两个小问：
-#    a. 把 L64 的 `time.sleep(0.2)` 注释掉 —— 「耗时」从 0.2000s 变成多少？
+#    a. 把 L67 的 `time.sleep(0.2)` 注释掉 —— 「耗时」从 0.2000s 变成多少？
 #       这说明 wrapper 量的是谁的时间？
-#    b. 把 L22 和 L43 的两处 `@functools.wraps(func)` 都注释掉，然后在 L67 后手动
+#    b. 把 L22 和 L43 的两处 `@functools.wraps(func)` 都注释掉，然后在 L70 后手动
 #       加一行 `print("check:", score_resume.__name__, flaky_call.__name__)` 再跑——
 #       两个名字变成什么？（都变成 wrapper——wraps 保住了什么）
 # Q3（连接）：装饰器返回的是"生成器函数外面的一层壳"也没问题——

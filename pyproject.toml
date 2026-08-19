@@ -8,8 +8,21 @@ dependencies = []
 
 [dependency-groups]
 dev = [
+    "pyright>=1.1.411",
     "ruff>=0.12.0",
 ]
+
+[tool.pyright]
+# 让命令行 pyright 与编辑器里的 Pylance 判定完全一致，
+# 避免"IDE 爆红但命令行全绿"这种对不上的情况
+include = ["src"]
+exclude = ["temp", "**/__pycache__", "**/node_modules", "**/.*"]
+pythonVersion = "3.12"
+# standard 是 Pylance 的默认档位；教学代码不追求 strict
+typeCheckingMode = "standard"
+# 用项目自己的 .venv 解析依赖
+venvPath = "."
+venv = ".venv"
 
 [tool.ruff]
 # 教学代码里含大量中文注释，行宽放宽

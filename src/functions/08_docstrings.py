@@ -36,7 +36,9 @@ def main() -> None:
     # __xxx__ 是 Python「特殊属性/方法」的命名约定，双下划线包起来；
     # __doc__ 存文档字符串；[:40] 是第 3 章的切片，取前 40 字符
     print("函数 __doc__ 前 40 字：")
-    print(calculate_score.__doc__[:40])
+    # 没写 docstring 的函数 __doc__ 是 None，None 不能切片；
+    # `or ""` 兜底：左边为 None（假值）时取右边的空字符串
+    print((calculate_score.__doc__ or "")[:40])
 
     # inspect 模块提供结构化解析
     print("\ninspect.getdoc（已做缩进规整）：")
@@ -63,9 +65,9 @@ if __name__ == "__main__":
 # Q1（预测）：「函数 __doc__ 前 40 字」打印出 5 行带缩进的文本；inspect.getdoc 打印
 #    的是"缩进被规整过"的版本。你能说出 [:40] 这个切片从哪里截断了吗（数一数字符）？
 # Q2（破坏）：改完再跑，回答两个小问：
-#    a. 把 L39 的 `__doc__[:40]` 改成 `__doc__`（去掉切片）—— 输出的缩进/空行
+#    a. 把 L41 的 `__doc__[:40]` 改成 `__doc__`（去掉切片）—— 输出的缩进/空行
 #       和 inspect.getdoc 那段比差在哪？谁"原样"存了什么？
-#    b. 把 L50 方法 ask 的 docstring `"""向候选人提问。"""` 注释掉 ——
+#    b. 把 L52 方法 ask 的 docstring `"""向候选人提问。"""` 注释掉 ——
 #       「方法 docstring:」从一行字变成什么？（这就是"没写 docstring"的样子）
 # Q3（连接）：__doc__ 是特殊属性；和它同族、同样"带双下划线、可运行时读取"的还有
 #    __annotations__（注解）与 __name__——后两个分别是
