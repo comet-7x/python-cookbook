@@ -17,9 +17,12 @@ def main() -> None:
 
     # 混合规则：位置参数必须写在关键字参数之前
     # send_invite("王五", time_slot="下午", "5号会议室")  # SyntaxError
-    print(send_invite("王五", time_slot="下午", room="5号会议室"))
+    print(
+        send_invite("王五", time_slot="下午", room="5号会议室")
+    )  # room 是按名字传的，不算位置参数，放后面也没事
 
-    # 只允许关键字（仅带 / 与 * 之间的参数可以位置/关键字都行）
+    # 只允许关键字：* 单独放在参数列表里是一条分界线：
+    # 它右边的参数，调用时必须写成 名字=值，不能按位置传
     def report(*, candidate: str, score: int):
         return f"{candidate}: {score} 分"
 

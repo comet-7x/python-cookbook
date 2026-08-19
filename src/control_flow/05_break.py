@@ -21,6 +21,7 @@ if __name__ == "__main__":
 
     # break 与 return 的区别：break 退循环，函数仍在继续；
     # 若只想"找到就结束整个函数"，用 return 更干净
+    # （def/参数/return 第 5 章细讲，这里先看 return 提前退出循环的效果）
     def first_divisible(numbers, divisor):
         for n in numbers:
             if n % divisor == 0:
@@ -36,4 +37,4 @@ if __name__ == "__main__":
             break
     else:
         print("没有大于 10 的")
-    print("break 之后这行照常执行（它在函数主体，不在 else 里）")
+    print("break 之后这行照常执行（它在主流程里，在 for/else 之外）")

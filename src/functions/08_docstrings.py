@@ -3,7 +3,7 @@
 docstring 写在函数第一行，可用 inspect 读取
 """
 
-import inspect
+import inspect  # inspect 是标准库「内省」模块（import 第 7 章细讲）
 
 
 def calculate_score(gpa: float, interview_rating: int, weights: tuple = (0.4, 0.6)) -> float:
@@ -25,6 +25,8 @@ def calculate_score(gpa: float, interview_rating: int, weights: tuple = (0.4, 0.
 
 def main() -> None:
     # __doc__ 属性存放 docstring
+    # __xxx__ 是 Python「特殊属性/方法」的命名约定，双下划线包起来；
+    # __doc__ 存文档字符串；[:40] 是第 3 章的切片，取前 40 字符
     print("函数 __doc__ 前 40 字：")
     print(calculate_score.__doc__[:40])
 

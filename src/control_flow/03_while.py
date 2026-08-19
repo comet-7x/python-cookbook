@@ -13,7 +13,7 @@ if __name__ == "__main__":
         # 假设第三次才成功
         if attempts == 3:
             print("调度成功")
-            break
+            break  # break = 立刻退出当前循环（05_break 细讲）
         retries -= 1
 
     # 累加到阈值
@@ -22,13 +22,15 @@ if __name__ == "__main__":
     while total < 100:
         total += n
         n += 1
-    print(f"1+2+...+{n - 1} = {total}（首次达到/超过 100 用了 {n - 1} 项）")
+    print(
+        f"1+2+...+{n - 1} = {total}（首次达到/超过 100 用了 {n - 1} 项）"
+    )  # 循环里 n += 1 已多加了一次，所以打印 n-1 项
 
     # while True + break 是经典"无限循环直到某条件"写法
-    # 配合海象运算符做「取一个处理一个」的流
+    # 做「取一个处理一个」的流：队列空了（取到 None）就 break 结束
     queue = ["A1", "B2", "C3", None, "D4"]
     while True:
-        item = queue.pop(0) if queue else None
+        item = queue.pop(0) if queue else None  # .pop(0)：弹出并删掉第一个元素（第 3 章细讲）
         if item is None:
             break
         print(f"处理 {item}")

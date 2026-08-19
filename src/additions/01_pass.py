@@ -1,6 +1,7 @@
 """补充 · pass 语句
 
-pass 是"空操作占位符"：语法上需要一个块、但暂时不想写任何东西时
+pass 是"空操作占位符"：语法上需要一个块、但暂时不想写任何东西时，
+用 pass 占位，让语法完整
 """
 
 
@@ -31,7 +32,7 @@ def main() -> None:
     for i in range(3):  # noqa: B007 故意什么都不做，只占位
         pass
 
-    try:  # noqa: SIM105 故意用空分支演示，不引入 contextlib
+    try:  # noqa: SIM105 故意用空分支演示 try/except 的占位写法
         pass
     except Exception:
         pass
@@ -40,6 +41,12 @@ def main() -> None:
     # continue 是"跳过本轮剩余代码进入下一轮"
     for i in range(3):
         print(f"pass 后继续 -> {i}")
+
+    # 对照：continue 循环里 i == 1 那一轮被跳过，输出里没有 1
+    for i in range(3):
+        if i == 1:
+            continue
+        print(f"continue 后 -> {i}")
 
     print("pass 只保证语法完整，不会控制流程")
 

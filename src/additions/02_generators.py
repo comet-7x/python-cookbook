@@ -1,9 +1,11 @@
 """补充 · 生成器
 
 yield 让函数变成"惰性"的：一次只产出一个值，需要时才计算。
+惰性 = 不预先计算，要值的时候现算，没要就不算。
 对比 list：生成器是"挤牙膏"，list 是"一次性全倒出来"。
 """
 
+# islice：从迭代器里只取前 N 个
 from itertools import islice
 
 
@@ -19,6 +21,7 @@ def fibonacci():
     a, b = 0, 1
     while True:
         yield a
+        # 同时赋值：右边 (b, a+b) 先按当前值整体算完，再一起赋给 a, b
         a, b = b, a + b
 
 
@@ -32,16 +35,22 @@ def main() -> None:
     print(f"生成器对象: {type(gen)}（还没有算任何值）")
 
     # 手动驱动
+    # next(对象) 取下一个值：生成器从上次 yield 暂停处继续跑，直到下一个 yield
     gen2 = count_interviews(3)
     print("next:", next(gen2))  # 1
     print("next:", next(gen2))  # 2
     print("next:", next(gen2))  # 3
+    # StopIteration 是生成器"没有下一个值"时抛出的内部异常，for 会替你接住
+    try:
+        next(gen2)  # 第 4 次
+    except StopIteration:
+        print("值取完了：for 循环就是在这里自动停下的")
 
     # for 是 next() 的封装，遇 StopIteration 自动停
     collected = [v for v in count_interviews(3)]  # noqa: C416 故意用推导式展示 for 驱动
     print("for 驱动收集:", collected)
 
-    # 无限生成器 + islice：取前 N 个就停，不 OOM
+    # 无限生成器 + islice：取前 N 个就停，不会把内存撑爆（OOM, out of memory）
     first_10 = list(islice(fibonacci(), 10))
     print("前 10 个斐波那契数:", first_10)
 

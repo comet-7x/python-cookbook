@@ -1,5 +1,6 @@
 """标准库速览 · JSON 序列化
 
+序列化 = 把内存里的对象变成可存储/可传输的文本（这里是 JSON 文本）；反过来叫反序列化。
 Python 对象 <-> JSON 字符串/文件 互转，以及 default 钩子
 """
 
@@ -15,12 +16,14 @@ class Candidate:
         self.score = score
 
 
+# 机制：你只管写「收到不认识的对象时返回什么」，真正调用它的是 json 库
+# （它把对象作为参数传回来，所以叫「钩子」）
 def json_default(obj):
     """default 钩子：遇到 JSON 不认识的对象时回调，返回可序列化的表示。"""
     if isinstance(obj, Candidate):
         return {"name": obj.name, "score": obj.score}
     if isinstance(obj, datetime):
-        return obj.isoformat()
+        return obj.isoformat()  # 转成 '2026-03-15T14:30:00' 这样的 ISO 格式文本（第 5 章见过用法）
     if isinstance(obj, Path):
         return str(obj)
     raise TypeError(f"对象无法序列化: {obj!r} ({type(obj).__name__})")
@@ -34,6 +37,7 @@ if __name__ == "__main__":
         "skills": ["Python", "SQL"],
         "passed": True,
     }
+    # 默认会把中文转成 \uXXXX 转义，ensure_ascii=False 让中文原样输出
     text = json.dumps(resume, ensure_ascii=False, indent=2)
     print("dict -> JSON:")
     print(text)

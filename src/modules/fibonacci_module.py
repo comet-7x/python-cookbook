@@ -8,6 +8,7 @@
 """
 
 # 模块级常量：所有 import 它的地方共享同一份
+# FIB_BASE 仅作"模块级常量"演示，下面 fib() 并未引用它
 FIB_BASE = 1
 GOLDEN_RATIO = 0.61803398875
 

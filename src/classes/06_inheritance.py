@@ -16,10 +16,12 @@ class Employee:
         return level_map.get(self.level, 15000)
 
     def __repr__(self) -> str:
+        # type(self).__name__ 取类名（字符串），所以 Manager 实例会打出 Manager(...)
         return f"{type(self).__name__}({self.name!r}, {self.level})"
 
 
 class Engineer(Employee):
+    # 括号里写父类 = 继承：自动拥有它全部字段/方法，还能改写/追加
     """工程师（子类）：继承全部字段，追加技术栈与绩效奖金逻辑。"""
 
     def __init__(self, name: str, level: str, stack: list[str]):
@@ -29,6 +31,8 @@ class Engineer(Employee):
 
     def salary(self) -> int:
         # 方法重写（override）：复用父类逻辑再叠加
+        # 写法显式点名父类，等价于 super().salary()；super() 更常用
+        # （不写死父类名，多重继承时不会出错，07 细讲）
         return Employee.salary(self) * 1.1  # 工程师整体上浮 10%
 
 
@@ -49,6 +53,8 @@ def main() -> None:
     mgr = Manager("主管-李四", "P7", 5)
 
     for person in (e, eng, mgr):
+        # Engineer 乘 1.1 得 float（33,000.0），Manager 整数加法得 int（55,000），
+        # 格式差异来自运算类型
         print(f"{person!r} 月薪 {person.salary():,}")
 
     # isinstance 对父类同样为真：isinstance(Engineer 实例, Employee)

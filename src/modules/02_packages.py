@@ -1,12 +1,14 @@
 """模块 · 包
 
 包 = 含 __init__.py 的目录，用层级路径 import 子模块
+普通 import 找的是同名 .py 文件；包 import 找的是"文件夹 + __init__.py"，
+所以能用 a.b.c 点路径往里钻
 """
 
-# 导入整个包：执行 sound_package/__init__.py，
-# 其中已把 to_wav「提到门口」，所以下面可以直接用
-# 也可以深入到具体子模块
+# 直接深入到具体子模块
 import sound_package.formats.formatting as fmt
+
+# 导入整个包：执行 sound_package/__init__.py，其中已把 to_wav「提到门口」
 from sound_package import __version__, to_wav
 from sound_package.formats import formatting
 
@@ -19,6 +21,8 @@ if __name__ == "__main__":
     # 包的目录结构（对应本项目 src/modules/sound_package/）：
     # sound_package/
     # ├── __init__.py              # 包的"门面"：把子模块好用的东西 re-export
+    #                             # （re-export 音译"再导出"：把子模块里的名字引到包门口，
+    #                              #  from 包 import to_wav 就能直接拿到）
     # ├── effects/
     # │   └── __init__.py          # 子包
     # └── formats/

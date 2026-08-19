@@ -24,7 +24,7 @@ if __name__ == "__main__":
             continue  # 偶数跳过
         if n == 7:
             break  # 遇到 7 终止
-        print(n, end=" ")  # 1 3 5
+        print(n, end=" ")  # 1 3 5（end= 见 02_for）
     print()
 
     # 经典"卫语句"拍平多层 if，让主干更干净

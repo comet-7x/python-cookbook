@@ -4,6 +4,8 @@ raise 的用法、自定义异常类、异常链（from）
 """
 
 
+# Exception 是全部异常的基类（第 4 章 except Exception 能兜底一切正因如此）；
+# 继承它 = 造一个能被 except 接住的新错误类型
 class BusinessError(Exception):
     """业务异常基类：让调用方能区分"业务规则不满足"和"系统故障"。"""
 
@@ -12,6 +14,7 @@ class InsufficientQuotaError(BusinessError):
     """配额不足的业务异常。"""
 
     def __init__(self, needed: int, remaining: int):
+        # 传给基类的字符串就是异常消息，except 里打印 e 看到的正是它
         super().__init__(f"配额不足: 需要 {needed}, 剩 {remaining}")
         self.needed = needed
         self.remaining = remaining
@@ -30,7 +33,7 @@ def main() -> None:
     except ValueError as e:
         print(f"内置异常: {e}")
 
-    # 自定义异常：按"领域"分层，便于调用方按需捕获
+    # 业务异常共用一个基类：调用方能精准捕获某一种，也能 except BusinessError 一类全接
     try:
         print(consume_quota(5, 3))  # 这行不会执行
     except InsufficientQuotaError as e:
@@ -49,6 +52,7 @@ def main() -> None:
             raise BusinessError("配置解析失败") from cause
     except BusinessError as e:
         print(f"业务侧看到: {e}")
+        # from X 之后，新异常多了一个 __cause__ 属性指向原异常 X，这里读的就是它
         print(f"根因（__cause__）: {type(e.__cause__).__name__}: {e.__cause__}")
 
 

@@ -10,5 +10,6 @@ __init__.py 里把子包的好用函数「提到包门口」，调用方就能�
 
 from sound_package.formats.formatting import to_wav
 
+# __all__ 列出"对外公开的名字"，决定 from sound_package import * 会导入哪些
 __all__ = ["to_wav"]
 __version__ = "0.1.0"

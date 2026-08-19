@@ -6,7 +6,7 @@
 
 def interview(name: str, *skills: str, level: str = "初级", **extra) -> str:
     # 参数顺序约定：普通 → *args → 仅关键字 → **kwargs
-    info = f"{name}({level}) 技能={list(skills)}"
+    info = f"{name}({level}) 技能={list(skills)}"  # 仅为打印好看转成列表，skills 本身是元组
     if extra:
         info += f" 附加={extra}"
     return info
@@ -25,6 +25,8 @@ def main() -> None:
     dump(1, 2, 3, key="候选人池", size=120)
 
     # 实战：装饰器、日志包装经常需要原样转发全部参数
+    # 函数也能像值一样被传进来传出去：log_call 收到一个函数 fn，返回一个新函数 wrapper；
+    # 下面的 @log_call 是装饰器（10_decorators 主题），先感受它长什么样
     def log_call(fn):
         def wrapper(*args, **kwargs):
             print(f"  [调用] {fn.__name__} args={args} kwargs={kwargs}")

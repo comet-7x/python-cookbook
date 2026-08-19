@@ -3,6 +3,7 @@
 int / float / bool / complex，进制表示
 """
 
+# 从标准库 math 模块导入 isclose（判断浮点是否近似相等），import 引入现成代码（第 7 章细讲）
 from math import isclose
 
 if __name__ == "__main__":
@@ -13,13 +14,14 @@ if __name__ == "__main__":
 
     print(f"{n:,} bytes")
 
-    # 浮点是 IEEE 754 二进制小数，无法精确表示部分十进制小数
+    # 浮点数在计算机里按二进制存，0.1 这种十进制小数存不精确，所以 0.1+0.2 会多出尾巴
     print(0.1 + 0.2)  # 0.30000000000000004
     print(0.1 + 0.2 == 0.3)  # False
-    print(isclose(0.1 + 0.2, 0.3))  # True，金额/精度敏感场景注意
+    print(isclose(0.1 + 0.2, 0.3))  # True
+    # 注意：浮点数不要直接 == 比较，金额/精度敏感场景用 isclose 或先 round
     print(f"{rate:.2%}")  # 10.00%
 
-    # 整数与浮点混合运算结果按宽类型（float）
+    # 整数 + 浮点数，结果按"更宽"的类型 float 存
     print(type(1 + 0.5))
 
     # True / False 是 int 的子类：True == 1, False == 0
@@ -34,7 +36,7 @@ if __name__ == "__main__":
     print(bin(13))  # 0b1101
     print(int("1010", 2))  # 10
 
-    # 特殊值：inf / nan（Python 里除以 0 恒抛 ZeroDivisionError，inf 只能显式构造）
+    # inf=正无穷，nan="不是一个数"；Python 里 1/0 直接报错，inf 只能手动造
     inf = float("inf")
     print(10 * inf)  # inf
     print(0.0 * inf)  # nan

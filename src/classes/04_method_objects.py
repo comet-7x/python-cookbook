@@ -21,8 +21,10 @@ class ScoreBoard:
     @classmethod
     def from_batch(cls, records: list[tuple[str, list[int]]]):
         """类方法：另一种构造入口（"备用构造器"的惯用法）。
-        cls 指向类本身，用 cls(...) 创建可兼容子类。"""
+        cls 就是"类这个对象本身"（调用时自动传入）；用 cls(...) 而不是写死 ScoreBoard(...)，
+        将来有子类也不用改（子类 06 细讲，这里了解即可）。"""
         boards = []
+        # 为每条记录造一个评分表，最后用列表把它打包返回（注意返回的是列表，不是一个对象）
         for owner, scores in records:
             b = cls(owner)
             b.scores = scores
@@ -51,7 +53,9 @@ def main() -> None:
     # 静态方法
     print("排序方式:", ScoreBoard.rank())
 
-    # 方法本身就是对象，可以单独引用
+    # 方法本身就是对象，可以单独引用：
+    # board.add 已绑定了 board，是 method 对象；ScoreBoard.add 还没绑，是普通 function 对象
+    # ——方法本身也是对象，能被单独取走
     print(type(board.add))  # <class 'method'>
     print(type(ScoreBoard.add))  # <class 'function'>
 

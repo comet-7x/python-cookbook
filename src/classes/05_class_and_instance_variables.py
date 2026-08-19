@@ -4,15 +4,6 @@
 """
 
 
-class Department:
-    """部门：dept_name 是实例属性，headcount 是类变量陷阱演示。"""
-
-    def __init__(self, name: str):
-        self.name = name
-        # 错误示范：本意想"每个部门独立的 headcount"，却直接改类上的同名变量
-        self.headcount = 0
-
-
 class DepartmentCorrect:
     """正确写法：想"每实例独立"就在 __init__ 里给实例挂同名属性。"""
 

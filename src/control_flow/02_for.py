@@ -12,7 +12,7 @@ if __name__ == "__main__":
 
     # range：start/stop/step
     for n in range(2, 11, 2):
-        print(n, end=" ")
+        print(n, end=" ")  # print 默认结尾加换行，end=' ' 改成空格（print 的可选参数）
     print()
     print(list(range(5, 0, -1)))  # 倒序 5..1
 
@@ -27,6 +27,7 @@ if __name__ == "__main__":
         print(f"{name} 得分 {score}")
 
     # for...else：else 块只在循环"自然走完（未被 break）"时执行
+    # （break 在 05_break 细讲，这里先理解成「没被打断」）
     for n in [1, 3, 5]:
         if n % 2 == 0:
             break
