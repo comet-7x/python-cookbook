@@ -20,25 +20,25 @@ Topic-based · Progressive · Self-contained · Story-driven
 
 | #  | 章节 / Chapter                  | 目录 / Path                 |
 | -- | ------------------------------- | --------------------------- |
-| 1  | 入门 / Getting Started          | `src/getting_started/`    |
-| 2  | 运算符 / Operators              | `src/operators/`          |
-| 3  | 数据类型 / Data Types           | `src/data_types/`         |
-| 4  | 控制流 / Control Flow           | `src/control_flow/`       |
-| 5  | 函数 / Functions                | `src/functions/`          |
-| 6  | 类 / Classes                    | `src/classes/`            |
-| 7  | 模块 / Modules                  | `src/modules/`            |
-| 8  | 异常 / Exceptions               | `src/exceptions/`         |
-| 9  | 文件 / Files                    | `src/files/`              |
-| 10 | 补充 / Additions                | `src/additions/`          |
-| 11 | 标准库速览 / Standard Libraries | `src/standard_libraries/` |
-| 12 | 用户输入 / User Input           | `src/user_input/`         |
+| 1  | 入门 / Getting Started          | [`src/getting_started/`](src/getting_started/)    |
+| 2  | 运算符 / Operators              | [`src/operators/`](src/operators/)          |
+| 3  | 数据类型 / Data Types           | [`src/data_types/`](src/data_types/)         |
+| 4  | 控制流 / Control Flow           | [`src/control_flow/`](src/control_flow/)       |
+| 5  | 函数 / Functions                | [`src/functions/`](src/functions/)          |
+| 6  | 类 / Classes                    | [`src/classes/`](src/classes/)            |
+| 7  | 模块 / Modules                  | [`src/modules/`](src/modules/)            |
+| 8  | 异常 / Exceptions               | [`src/exceptions/`](src/exceptions/)         |
+| 9  | 文件 / Files                    | [`src/files/`](src/files/)              |
+| 10 | 补充 / Additions                | [`src/additions/`](src/additions/)          |
+| 11 | 标准库速览 / Standard Libraries | [`src/standard_libraries/`](src/standard_libraries/) |
+| 12 | 用户输入 / User Input           | [`src/user_input/`](src/user_input/)         |
 
 ### 高级主题 / Advanced Topics
 
 | 主题 / Topic     | 目录 / Path                                            | 内容 / Contents                                                          |
 | ---------------- | ------------------------------------------------------ | ------------------------------------------------------------------------ |
-| 线程 / Threads   | `src/multithreading_and_multiprocessing/threading/`  | 创建 → 数据竞争 → Lock / RLock / Semaphore / Event / Condition / local |
-| 进程 / Processes | `src/multithreading_and_multiprocessing/processing/` | 内存隔离 → 共享对象 / IPC / 进程池 / 信号 → Actor（基础 + 容错）       |
+| 线程 / Threads   | [`src/multithreading_and_multiprocessing/threading/`](src/multithreading_and_multiprocessing/threading/)  | 创建 → 数据竞争 → Lock / RLock / Semaphore / Event / Condition / local |
+| 进程 / Processes | [`src/multithreading_and_multiprocessing/processing/`](src/multithreading_and_multiprocessing/processing/) | 内存隔离 → 共享对象 / IPC / 进程池 / 信号 → Actor（基础 + 容错）       |
 
 > 各章节目录内文件以 `NN_主题.py` 编号，按编号顺序阅读即可由浅入深。
 > Files in each chapter are numbered `NN_topic.py` — read them in order.
