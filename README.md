@@ -2,9 +2,9 @@
 
 **Python 基础语法与高级语法教学示例** · A Python syntax cookbook (basic & advanced)
 
-<p align="left">
-  <a href="./LICENSE"><img src="badges/license.svg" alt="license: MIT" height="20" /></a>
-  <a href="https://www.python.org/"><img src="badges/python.svg" alt="python: 3.12+" height="20" /></a>
+<p>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-lightgrey?style=flat-square" alt="license: MIT" /></a>
+  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/python-3.12%2B-3776AB?style=flat-square" alt="python: 3.12+" /></a>
 </p>
 
 按主题拆解 · 由浅入深 · 独立可运行 · 场景化叙事（面试系统）
