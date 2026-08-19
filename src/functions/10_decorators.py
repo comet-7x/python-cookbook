@@ -1,6 +1,14 @@
 """函数 · 装饰器
 
 本质：接收函数、返回新函数的高阶函数。@ 只是语法糖。
+
+学习目标
+  1. 能解释 `@trace` 为什么完全等价于 `score_resume = trace(score_resume)`，
+     并说出被装饰后调用 score_resume(50) 时实际执行的是哪个函数
+  2. 能按 ①②③ 把 @retry(times=3) 的三层执行顺序复述一遍，
+     并预测 retry 改成 times=1 时 flaky_call 会打印什么
+  3. 能解释不加 @functools.wraps 时，被装饰函数的 __name__ 会变成什么、
+     为什么日志里会"查不到原函数名"
 """
 
 import functools
@@ -73,3 +81,17 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+# ═══════════ 运行后思考（答案都在上面的输出里，2 分钟） ═══════════
+# Q1（预测）：「[score_resume] 耗时 0.2000s」出现在返回值 100 之前还是之后？
+#    运行前预测：flaky_call 的 3 次执行里，哪几次打印「耗时」行（提示：trace 在
+#    retry 的哪一层、异常发生时 trace 的代码还没跑到 print）。
+# Q2（破坏）：改完再跑，回答两个小问：
+#    a. 把 L64 的 `time.sleep(0.2)` 注释掉 —— 「耗时」从 0.2000s 变成多少？
+#       这说明 wrapper 量的是谁的时间？
+#    b. 把 L22 和 L43 的两处 `@functools.wraps(func)` 都注释掉，然后在 L67 后手动
+#       加一行 `print("check:", score_resume.__name__, flaky_call.__name__)` 再跑——
+#       两个名字变成什么？（都变成 wrapper——wraps 保住了什么）
+# Q3（连接）：装饰器返回的是"生成器函数外面的一层壳"也没问题——
+#    生成器/迭代器见 additions/02_generators.py：@trace 装饰生成器函数，
+#    耗时行会在哪一次出现？

@@ -1,6 +1,13 @@
 """异常 · 抛出异常
 
 raise 的用法、自定义异常类、异常链（from）
+
+学习目标
+  1. 能说出"抛内置异常"和"抛自定义异常"分别怎么写，自定义异常类该继承谁
+  2. 能解释为什么让 `consume_quota` 抛异常而不是 `return -1` 之类的错误码
+  3. 能回答：InsufficientQuotaError 为什么能被 except BusinessError 接住
+     （提示：它继承自 BusinessError，异常类型之间有祖先关系）
+  4. 能说出异常链 `from cause` 的作用，以及 __cause__ 属性里存的是什么
 """
 
 
@@ -58,3 +65,12 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+# ═══════════ 运行后思考（答案都在上面的输出里，2 分钟） ═══════════
+# Q1（预测）：consume_quota(5, 3) 会进哪个 except 分支、打印哪一行？
+#    它没进 `except BusinessError（粗粒度兜底）` 分支，为什么？
+# Q2（破坏）：把 L59 的 `from cause` 删掉再跑，"根因（__cause__）"那行
+#    会变成什么？（提示：没写 from 时 __cause__ 是 None）
+# Q3（连接）：这里主动 raise、调用方接住；当"抛异常的线程"和"接异常的
+#    主程序"不在同一个进程时，异常该怎么传？见
+#    processing/10_actor_robust.py，它是把崩溃原因打包成消息送回。

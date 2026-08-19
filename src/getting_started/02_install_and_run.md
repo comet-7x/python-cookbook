@@ -88,3 +88,16 @@ uv run python src/getting_started/04_variables.py
   在仓库根目录（就是放着 `pyproject.toml` 的那个目录）先执行一次 `uv sync --dev`。
 - **Windows 上 `python` 打不开商店** → 用 `py -3` 代替；或先配置好 PATH。
 - **示例报 SyntaxError**（语法错误）→ 检查 Python 版本是否 3.10+（`python --version`）。
+
+### 运行后思考（3 题，2 分钟）
+
+1. **Q1（预测）**：按第 1、4 节敲完命令后，预测一下：`python --version`
+   会打印什么格式（文档只给了 `Python 3.x` 的提示）？
+   `uv run python src/getting_started/04_variables.py` 的第一行输出是什么？
+   跑完核对，和你想的一致吗？
+2. **Q2（破坏）**：在仓库根目录敲
+   `uv run python src/getting_started/05_variables.py`（本仓库该目录下只有
+   01~04，没有 05）再跑一次，终端报什么错？错误信息里哪个词最有用？
+3. **Q3（连接）**：第 4 节的套路 `uv run python src/<章节目录>/<编号>.py`
+   后面每个文件都要用；下一篇 03_python_syntax.md 开始讲怎么“读”代码，
+   会专门解释 `if __name__ == "__main__":`——也就是 04 文件最末那个写法。

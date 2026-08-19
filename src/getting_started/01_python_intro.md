@@ -36,3 +36,15 @@ Python 是一种解释型、通用编程语言，最初由 Guido van Rossum 于 
 
 - [Python 官方文档](https://docs.python.org/3/)
 - [What is Python?（官方入门）](https://docs.python.org/3/tutorial/what.html)
+
+### 运行后思考（3 题，2 分钟）
+
+1. **Q1（预测）**：本文档没给运行输出，但“版本注意”里提到 `print` 是函数、
+   `range()` 返回迭代器（3.x 语法）。照 02 文档装好环境后，在终端敲
+   `python -c 'print("你好")'` 与 `python -c 'print(range(3))'`，
+   你能预测各打印什么吗？跑一下核对，`range(3)` 的结果和你想的一致吗？
+2. **Q2（破坏）**：把下面这行命令里的括号去掉再敲一次，程序会报什么错？
+   `python -c 'print "no_paren"'`
+   （提示：这个报错正好说明了“`print` 是函数”这条版本注意的意思）
+3. **Q3（连接）**：本文档说的是“Python 是什么样”；下一篇
+   02_install_and_run.md 则教你亲手把它装起来、跑起第一个脚本。

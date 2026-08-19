@@ -1,6 +1,14 @@
 """函数 · 关键字参数
 
 按名传参：可读性 + 位置无关
+
+学习目标
+  1. 能解释为什么 send_invite(name="李四", room="视频", time_slot="下午")
+     合法而第 19 行注释里那个顺序是 SyntaxError（位置/关键字混排规则）
+  2. 能说出 report(*, candidate, score) 里 `*` 是干什么的；
+     预测 report("张三", 90) 会报什么错
+  3. 能解释「赵六」那行为什么把 date 按位置写、time_slot 却必须
+     写名字（default 值能否按位置传）
 """
 
 
@@ -35,3 +43,13 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+# ═══════════ 运行后思考（答案都在上面的输出里，2 分钟） ═══════════
+# Q1（预测）：运行前你能解释为什么 `send_invite(name="李四", room="视频", time_slot="下午")`
+#    合法（参数顺序和定义时不一样也 OK）？「王五」那行 room 写在 time_slot 后面为什么也不报错？
+# Q2（破坏）：改完再跑，回答两个小问：
+#    a. 把 L38 的 `report(candidate="张三", score=90)` 改成 `report("张三", 90)`
+#       —— 报什么错？（提示：takes 0 positional arguments）
+#    b. 把 L34 report 定义里的 `*, ` 删掉 —— 再跑 a 的写法会怎样？`*` 分界线拦住了什么？
+# Q3（连接）：关键字参数靠"名字"传值；**kwargs 干的是相反方向的活——
+#    把一堆关键字参数收成一个字典，见 functions/05_arbitrary_arguments.py。

@@ -1,6 +1,12 @@
 """线程 · Condition
 
 条件等待/通知：面试间独占使用，notify 唤醒所有人后 while 复查保证只有一个能进入。
+
+学习目标
+  1. 能解释 while 复查防的是什么（对照 Q2：改成 if 后「进入房间」会怎样同时挤出来）
+  2. 能说出 cond.wait() 连带的三件事：释放锁、进入等待、醒来后重新拿锁
+  3. 能解释为什么 time.sleep(1)（面试本体）必须放在 with cond 锁块外
+  4. 能判断：这里用 notify_all，若改用 notify(1) 输出会如何变化，各自适合什么场景
 """
 
 import threading
@@ -50,3 +56,12 @@ if __name__ == "__main__":
         t.start()
     for t in threads:
         t.join()
+
+# ═══════════ 运行后思考（答案都在上面的输出里，2 分钟） ═══════════
+# Q1（预测）：面试官 notify_all 一次后，运行前预测：「进入房间」的 5 行是同时
+#    挤出来，还是一个接一个（夹着 4 个人重新「休眠等待」）？
+# Q2（破坏）：把 L24 的 `while not room_available:` 改成 `if not room_available:`
+#    再跑——实测：面试官那句「通知大家开始」之后，5 个「进入房间」直接连排，
+#    独占完全失效；这正是 while 复查防的「假唤醒/多人同醒」。
+# Q3（连接）：Condition 的 wait 是"放下锁去睡、醒来再抢回来"；同一把锁
+#    跨"进程"时，这个机制整个失效，见 processing/03_shared_value.py。

@@ -1,6 +1,16 @@
 """进程 · 信号
 
 SIGTERM/SIGKILL 终止进程，signal handler 让进程优雅退出。
+
+学习目标
+  1. 能解释输出里 4 种 exitcode（-15 / 0 / 1 / -15）各对应什么死法，
+     并说出"负数 = 被信号杀死"这个约定是怎么来的
+  2. 能解释第 2 节 exitcode 为什么是 0 而不是负数：
+     注册的 SIGTERM 处理器做了什么（os._exit(0)）
+  3. 能说出 signal handler 能拦住什么、拦不住什么
+     （kill -9 / 段错误 / OOM killer 都拦不住）
+  4. 能解释 join(timeout) 返回 True/False 分别代表什么，
+     以及"超时 → terminate → join"这套回收流程为什么是生产标配
 """
 
 import os
@@ -83,3 +93,12 @@ if __name__ == "__main__":
     print("- exitcode > 0  : sys.exit(N) / 未捕获异常退出")
     print("- exitcode < 0  : 被信号杀死，-15=SIGTERM, -9=SIGKILL")
     print("- 硬崩溃 (kill -9 / 段错误) 任何处理都拦不住，只能靠主进程查 is_alive + exitcode")
+
+# ═══════════ 运行后思考（答案都在上面的输出里，2 分钟） ═══════════
+# Q1（预测）：运行前预测——第 1 节和第 2 节的 exitcode 分别是多少？
+#    第 3 节崩溃进程的 exitcode 是 0 还是 1？对照上面的输出核对。
+# Q2（破坏）：把 L36 的 `signal.signal(signal.SIGTERM, cleanup_and_exit)` 注释掉再跑：
+#    第 2 节"已注册 SIGTERM 处理器"那行的 exitcode 从 0 变成多少？
+#    "收到信号...关闭会议室后退出"那行还打印吗？
+# Q3（连接）：exitcode 只能判断"单个进程死没死"，5 个 worker 谁来统一盯？
+#    09_actor_basic.py 让调度中心集中管理所有进程的报到、上报与离场。

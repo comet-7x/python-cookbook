@@ -1,6 +1,15 @@
 """类 · 继承
 
 子类复写/扩展父类，super() 转发
+
+学习目标
+  1. 能解释 Engineer 实例为什么既有 name/level（父类给）又有 stack（自己加），
+     分别由哪个 __init__ 设置的
+  2. 能算出三种人的月薪：Employee 20,000、Engineer 乘 1.1、Manager 加
+     团队系数，并说出 33,000.0 为什么带小数点而 55,000 不带
+  3. 能解释 isinstance(eng, Employee) 为什么为 True、isinstance(e, Engineer)
+     为什么为 False
+  4. 能说清 Manager 里 super().salary() 跳到了哪个函数
 """
 
 
@@ -64,3 +73,12 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+# ═══════════ 运行后思考（答案都在上面的输出里，2 分钟） ═══════════
+# Q1（预测）：运行前，三个人的月薪各是多少？Engineer 的 33,000.0 为什么
+#    带小数点而 Manager 的 55,000 不带？对照输出核对。
+# Q2（破坏）：把 L56 的 `super().salary() + self.team_size * 2000` 改成
+#    `self.team_size * 1000` 再跑，Manager 月薪变成多少？（提示：父类 45,000
+#    没有了，只剩团队系数 5*1000=5,000）
+# Q3（连接）：下一节 07_multiple_inheritance.py 里 Manager 这种"只继承一个父类"
+#    的 super() 会遇上多个父类争抢顺序的问题，MRO 会怎么排？

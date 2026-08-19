@@ -1,6 +1,13 @@
 """标准库速览 · 日期时间
 
 datetime 四大类：date / time / datetime / timedelta
+
+学习目标
+  1. 能说出 strftime / strptime 各是"时间->文本"还是"文本->时间"，
+     格式码写反或漏写会发生什么
+  2. 能解释 (deadline - now).days 和 now + timedelta(days=3) 各干了什么
+  3. 能解释为什么 2024-02-29 是合法日期（闰年），2026-02-29 呢
+  4. 能说出 timestamp / fromtimestamp 各在什么场景用（跨系统交换时间）
 """
 
 from datetime import date, datetime, timedelta
@@ -39,3 +46,11 @@ if __name__ == "__main__":
     print(f"反向还原: {datetime.fromtimestamp(now.timestamp())!r}")
 
     # 注意：以上都是不带时区的「naive」时间；真实项目涉及时区请用 datetime.timezone
+
+# ═══════════ 运行后思考（答案都在上面的输出里，2 分钟） ═══════════
+# Q1（预测）：运行前预测——"距年底还有 N 天"的 N 今天大概是多少？
+#    "3 天后"的日期和你日历上推的是同一天吗？对照上面的输出核对。
+# Q2（破坏）：把 L28 的格式串 "%Y-%m-%d %H:%M" 改成 "%Y/%m/%d %H:%M"
+#    再跑——脚本停在哪一行、报什么错？格式码和文本哪个字符都得对上吗？
+# Q3（连接）：01_thread_basics.py 打印的"总耗时"用 time.perf_counter()；
+#    想换成"可读的开始/结束时刻"记进日志，strftime 就是那个工具。

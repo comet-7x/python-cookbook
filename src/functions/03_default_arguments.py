@@ -1,6 +1,15 @@
 """函数 · 默认参数
 
 默认值、可变默认值的经典陷阱
+
+学习目标
+  1. 能解释 schedule_room 为什么默认 date=None 再在函数内转换，
+     而不直接写 `date=date.today()`（默认值何时被计算）
+  2. 能解释 buggy_add_skill 三次调用的输出为什么是
+     ['Python'] / ['Python', 'SQL'] / ['Python', 'SQL', 'Docker']：
+     默认列表创建了几次、被谁共享
+  3. 能说清 good_add_skill 的写法如何修复这个坑，并指出两种写法
+     输出差异从哪一行开始
 """
 
 import datetime  # 引入标准库 datetime 工具箱（import 第 7 章细讲）
@@ -44,3 +53,14 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+# ═══════════ 运行后思考（答案都在上面的输出里，2 分钟） ═══════════
+# Q1（预测）：运行前你能预测 buggy_add_skill 第二次调用打印 ['Python', 'SQL']
+#    而不是 ['SQL'] 吗？那个列表对象是「def 那一行」创建的还是「每次调用」创建的？
+# Q2（破坏）：改完再跑，回答两个小问：
+#    a. 把 L29（buggy 里的）`applied.append(skill)` 注释掉 —— buggy 三次都打印 []，
+#       列表还共享吗？（区别在打印还是共享？）
+#    b. 把 L33 good_add_skill 的默认 `applied: list = None` 改回 `= []` ——
+#       「正确写法」两行输出从 ['Python']/['SQL'] 变成什么？
+# Q3（连接）：默认值只在 def 执行时算一次——那"把参数原样打包成元组/字典"
+#    的 *args/**kwargs 是怎么收集实参的？见 functions/05_arbitrary_arguments.py。

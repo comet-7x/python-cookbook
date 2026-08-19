@@ -1,6 +1,12 @@
 """数据类型 · 集合
 
 无序、自动去重、交并差运算
+
+学习目标
+  1. 能解释 set 去重却不保序时，list(dict.fromkeys(raw)) 这个借道技巧在做什么
+  2. 应能回答：backend ^ frontend 与 backend - frontend 差在哪一侧？
+  3. 能解释为什么 list 和 dict 不能当集合元素（提示：可哈希）
+  4. 能说出 add / discard / remove / update 各自何时报什么错
 """
 
 if __name__ == "__main__":
@@ -34,3 +40,11 @@ if __name__ == "__main__":
     applied.discard("赵六")  # 不存在也不报错（remove 会 KeyError）
     applied.update(["孙七", "张三"])  # 批量添加，重复自动忽略
     print(applied)
+
+# ═══════════ 运行后思考（答案都在上面的输出里，2 分钟） ═══════════
+# Q1（预测）：运行前你能预测 backend ^ frontend 打印哪几个人吗？
+#    （张三在两边，他该不该出现在对称差里？为什么？）
+# Q2（破坏）：把 L41 的 applied.update(["孙七", "张三"]) 里的 "张三" 改成 "孙八"
+#    再跑一次，最后一行从 4 个人变成几个人？"重复自动忽略"体现在哪？
+# Q3（连接）：这里的 {x % 5 for x in ...} 是推导式家族的第三位，
+#    下一章 06_dictionaries.py 里 键: 值 的花括号版长什么样？

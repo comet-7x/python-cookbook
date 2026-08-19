@@ -2,6 +2,13 @@
 
 序列化 = 把内存里的对象变成可存储/可传输的文本（这里是 JSON 文本）；反过来叫反序列化。
 Python 对象 <-> JSON 字符串/文件 互转，以及 default 钩子
+
+学习目标
+  1. 能说出 dumps/loads/dump/load 四个词各是"序列化还是反序列化"、
+     对象和"文件"打交道用哪两个、和"字符串"用哪两个
+  2. 能预测：不带 default 直接 dumps 一个自定义类对象会报什么错，报错信息说了什么
+  3. 能说出 default 钩子是"谁调用谁"，以及它必须返回什么样的值
+  4. 能解释为什么中文场景要加 ensure_ascii=False，去掉它输出会变成什么样
 """
 
 import json
@@ -72,3 +79,11 @@ if __name__ == "__main__":
         json.dumps(data)
     except TypeError as e:
         print(f"\n不传 default 时: TypeError: {e}")
+
+# ═══════════ 运行后思考（答案都在上面的输出里，2 分钟） ═══════════
+# Q1（预测）：运行前预测——"类型映射"里 bool 那行打印 True 还是 true？
+#    第 4 段的 "scheduled_at" 是对象还是纯文本？对照上面的输出核对。
+# Q2（破坏）：把 L75 的 default=json_default 删掉再跑——脚本停在哪一行？
+#    报什么错？最后的"不传 default 时"那行还打印得出来吗？
+# Q3（连接）：01_thread_basics.py 的初筛线程算出的成绩是 Python 对象，
+#    想落盘归档就得先 json.dumps 成文本——这里学的就是那条链路。

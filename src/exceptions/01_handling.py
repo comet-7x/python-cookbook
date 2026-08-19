@@ -1,6 +1,14 @@
 """异常 · 处理异常
 
 try / except / else / finally 的完整形态与异常类型
+
+学习目标
+  1. 能说出 try/except/else/finally 各段"什么时候"执行，并预测 divide(10, 0)
+     会不会打印 else（提示：else 只在"没抛异常"时才跑）
+  2. 能解释为什么"成功后的善后"放 else、"必须发生的清理"放 finally，
+     而不是把两者都塞进 try
+  3. 能回答：为什么建议捕获具体的 IndexError，而不是裸 except / except Exception
+  4. 能读懂 traceback：哪几行是调用链、最后哪一行是"错误类型 + 消息"
 """
 
 import traceback
@@ -57,3 +65,13 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+# ═══════════ 运行后思考（答案都在上面的输出里，2 分钟） ═══════════
+# Q1（预测）：divide(10, 2)、divide(10, 0)、divide('a', 2) 三组调用，
+#    各打印了哪几行？其中只有哪一组打印了 "else: 没有异常"？else 什么
+#    时候才执行？
+# Q2（破坏）：把 L26 的 `return 0.0` 注释掉再跑，divide(10, 0) 之后程序
+#    为什么炸出 UnboundLocalError？（提示：except 分支 return 是唯一能正常
+#    走到函数末尾之外的出口）
+# Q3（连接）：这里只在"接"异常；真正"造"异常用的是什么语句？它就是
+#    本章 02_raising.py 的主角，自定义异常类还会带来什么新能力？

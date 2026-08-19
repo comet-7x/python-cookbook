@@ -1,6 +1,16 @@
 """进程 · Queue 跨进程通信
 
 生产者-消费者模型：queue 在进程间安全传递数据。
+
+学习目标
+  1. 能解释归档端为什么数 END 哨兵而不是用 q.empty() 判断取完：
+     跨进程下 qsize/empty 为什么不可靠（macOS 无 maxsize 调 qsize 会抛异常）
+  2. 能说出本文件 10 条"投递"和 10 条"收到"各来自哪个进程
+     （看 PID），归档端自己又是不是独立进程
+  3. 能解释 Queue/Pipe 为什么必须在主进程创建后经 args 传给子进程：
+     spawn 下子进程 import 模块级对象会拿到什么
+  4. 能对比本文件的 multiprocessing.Queue 与
+     threading 章 03_lock.py 里线程安全的 queue.Queue：一个跨进程，一个跨线程
 """
 
 import multiprocessing as mp
@@ -78,3 +88,11 @@ if __name__ == "__main__":
     print("=" * 40)
     print("Queue/Value/Array/Lock 都应在主进程创建，再通过 Process 的 args 传入。")
     print("挂在模块级让子进程直接用，spawn 下拿到的是未初始化对象，与主进程毫无关联，行为未定义。")
+
+# ═══════════ 运行后思考（答案都在上面的输出里，2 分钟） ═══════════
+# Q1（预测）：运行前预测——"投递"会打印几行、"收到"会打印几行？
+#    收到的 10 条一定先收完进程 1 再收进程 2 吗？对照上面的输出核对。
+# Q2（破坏）：把 L64 的 `args=(q, 2)` 改成 `args=(q, 3)` 再跑：
+#    "收到"还会打印吗？打印完之后程序是正常退出还是卡住？为什么？
+# Q3（连接）：Queue 传的是"数据的副本"（pickle 序列化）。
+#    如果想让多个进程改"同一份" dict，06_manager.py 的 Manager 给出了答案。

@@ -1,6 +1,12 @@
 """数据类型 · 字典
 
 键值存储、取值、遍历、推导式
+
+学习目标
+  1. 应能回答：d["age"] 与 d.get("age") 在键不存在时分别发生什么？
+  2. 能解释 {**base, **extra} 里 name 为什么是"李四（更新）"，换顺序会怎样
+  3. 能解释 defaultdict(list) 凭什么可以 counter[room] 直接 append
+  4. 能说清 dict(zip(cols, vals, strict=True)) 里 zip 和 strict 各干了什么
 """
 
 # 从标准库 collections 导入 defaultdict（键不存在时自动给默认值的字典）
@@ -45,3 +51,11 @@ if __name__ == "__main__":
     vals = row.split(",")  # ['张三', '25', '研发']
     # strict=True：两边长度不等直接报错（3.10+）
     print(dict(zip(cols, vals, strict=True)))  # zip 按位配对成键值对，dict 收拢
+
+# ═══════════ 运行后思考（答案都在上面的输出里，2 分钟） ═══════════
+# Q1（预测）：运行前你能预测 resume.get("age") 与 resume.get("age", "未提供")
+#    分别打印什么吗？两行差在哪一个参数上？
+# Q2（破坏）：把 L26 的 print({**base, **extra}) 改成 print({**extra, **base})
+#    再跑一次，name 从"李四（更新）"变回什么？谁后摊谁优先？
+# Q3（连接）：dict(zip(cols, vals)) 把两串拼成了表，
+#    下一章 07_type_casting.py 里 list(dict) 又只留下了什么？

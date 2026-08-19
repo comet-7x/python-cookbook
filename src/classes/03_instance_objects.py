@@ -1,6 +1,14 @@
 """类 · 实例对象
 
 __init__ 初始化器、self、实例属性
+
+学习目标
+  1. 能解释 `c1 = Candidate("张三", 3.9)` 这一行发生了什么：谁调用了
+     __init__、self 被自动填成了谁
+  2. 能预测 advance 调用两次后 `print(c1)` 输出什么、`print(c2)` 输出什么，
+     并解释两个候选人的 rounds 为何互不影响
+  3. 能解释 c1.__dict__ 里有什么、self.rounds += 1 时值存在哪
+  4. 能说出 __repr__ 决定 print(c) 输出里哪部分格式（引号从哪来）
 """
 
 
@@ -45,3 +53,11 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+# ═══════════ 运行后思考（答案都在上面的输出里，2 分钟） ═══════════
+# Q1（预测）：运行前，advance 调两次后 print(c1) 的 rounds 是几？
+#    print(c2) 的 rounds 是几？为什么两人不一样？对照输出核对。
+# Q2（破坏）：把 L23 的 `self.rounds = 0` 注释掉再跑，c1.advance() 会抛什么错？
+#    （提示：rounds 从没被初始化，self.rounds += 1 读到不存在的属性）
+# Q3（连接）：本文件给实例挂 name/rounds；下一节 04_method_objects.py 的
+#    ScoreBoard 还要在"整个类"层面统计建了几个实例，靠的就是类属性 counter。

@@ -1,6 +1,14 @@
 """类 · 方法对象
 
 三种方法：实例方法（self）、类方法（cls）、静态方法（无绑定）
+
+学习目标
+  1. 能解释 board.add(88) 调用时 self 是怎么自动变成 board 的；
+     ScoreBoard.rank() 的第一个参数又没有收到谁
+  2. 能预测 from_batch 又造了 2 个评分表后 `共创建评分表:` 打印几，为什么
+  3. 能解释为什么 type(board.add) 是 method、type(ScoreBoard.add) 是 function
+     （"已绑定"与"还没绑定"的区别）
+  4. 能各用一句话说清实例方法 / 类方法 / 静态方法分别管什么事
 """
 
 
@@ -62,3 +70,11 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+# ═══════════ 运行后思考（答案都在上面的输出里，2 分钟） ═══════════
+# Q1（预测）：运行前，`共创建评分表:` 会打印 1、2 还是 3？from_batch 里
+#    又造了几个？对照输出核对。
+# Q2（破坏）：把 L23 的 `ScoreBoard.counter += 1` 注释掉再跑，
+#    `共创建评分表:` 变成几？（提示：计数器没再被加过）
+# Q3（连接）：counter 是"所有实例（含 from_batch 造出的）共写"的类变量，
+#    下一节 05_class_and_instance_variables.py 就专讲这种共享状态该用谁、有什么坑。

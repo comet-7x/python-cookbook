@@ -1,6 +1,14 @@
 """函数 · 变量作用域
 
 LEGB 查找顺序、global 与 nonlocal
+
+学习目标
+  1. 能解释 shadow() 里的 `candidate = "局部李四"` 为什么没改到
+     外层变量（赋值即创建局部变量的规则），并一句话说出 LEGB 顺序
+  2. 能说出 global 与 nonlocal 各自把名字指向「哪一层」；
+     预测把 make_counter 的 nonlocal count 删掉会报什么错
+  3. 能解释 [1, 2, 3, 4] 怎么来的：count_interviews 存的到底是个
+     什么对象，它的 count 存在哪、为什么外层函数结束后还在
 """
 
 # 模块级变量：写在 def main() 外面的名字才是「模块级」，global 够得到的就是它
@@ -48,3 +56,14 @@ def main() -> None:
 if __name__ == "__main__":
     print("== 局部遮蔽 ==")
     main()
+
+# ═══════════ 运行后思考（答案都在上面的输出里，2 分钟） ═══════════
+# Q1（预测）：运行前你能说清「函数外仍是: 全局张三」为什么没被 shadow() 改掉吗？
+#    [count_interviews() x4] 会打印 [1, 2, 3, 4] 还是 [1, 1, 1, 1]？为什么？
+# Q2（破坏）：改完再跑，回答两个小问：
+#    a. 把 L20 的赋值 `candidate = "局部李四"` 改成 `= "全局张三"`（同值）——
+#       「函数内:」那行变了没有？为什么"遮蔽"从输出上看不出来了？
+#    b. 把 L46 的 nonlocal count 注释掉 —— [1, 2, 3, 4] 还在吗？
+#       报了什么错？（提示：count += 1 里的赋值触发了什么默认行为）
+# Q3（连接）：make_counter 返回的 incr「带着出生地的 count」，这种闭包写法在
+#    functions/06_unpacking_arguments.py 的 make_inviter 里还会再出现一次。

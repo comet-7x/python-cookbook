@@ -1,6 +1,12 @@
 """数据类型 · 列表
 
 索引、切片、方法、列表推导式（含不可变元素的坑）
+
+学习目标
+  1. 能说出 append / insert / remove / del 四个操作分别按什么定位（值还是下标）
+  2. 能解释为什么 backup.append(0) 之后 scores 里没有多 0，而 alias.append(2) 有
+  3. 能解释 grid 里 copy 这种"每行拷贝"的写法在防什么
+  4. 能写出等价于 [n for n in numbers if n % 2 == 0] 的 for+append 版本
 """
 
 if __name__ == "__main__":
@@ -42,3 +48,11 @@ if __name__ == "__main__":
     # "共享"指两个列表引用同一批行对象；不单独拷贝时改 copy[0] 会连 grid[0] 一起改
     copy[0][0] = 99
     print("原 grid 第一行:", grid[0])  # [1, 2] 未受影响
+
+# ═══════════ 运行后思考（答案都在上面的输出里，2 分钟） ═══════════
+# Q1（预测）：运行前你能预测"别名对照"打印的 backup / scores 各是几分？
+#    （为什么 backup 停在 6 而 scores 是 7——append 到谁头上去了？）
+# Q2（破坏）：把 L47 的 [row[:] for row in grid] 改成 grid[:] 再跑一次，
+#    "原 grid 第一行"从 [1, 2] 变成什么？谁把 99 写进了原列表？
+# Q3（连接）：这里的 [n for n in numbers if ...] 是推导式家族的第一位，
+#    06_dictionaries.py 里的大括号版本长什么样，它还会变出什么来？

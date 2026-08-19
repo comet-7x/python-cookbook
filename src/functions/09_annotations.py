@@ -1,6 +1,14 @@
 """函数 · 函数注解
 
 参数与返回值的类型注解：给人看 + 给 mypy 检查用
+
+学习目标
+  1. 能解释为什么 `add_bonus("三万")` 能一路运行到 `+` 才抛 TypeError，
+     而不是在调用处就被拦下（注解在运行时的角色）
+  2. 能说出 calc_offer.__annotations__ 打印出的 dict 里有哪些键，
+     以及 `skills: list[str] | None` 在运行时是个"什么东西"（不是类型对象）
+  3. 能解释 validate() 里 `if not isinstance(annotation, type)` 这句
+     为什么必须存在，去掉它会对哪个参数出问题
 """
 
 
@@ -53,3 +61,15 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+# ═══════════ 运行后思考（答案都在上面的输出里，2 分钟） ═══════════
+# Q1（预测）：「运行到加法才炸」的完整报错是
+#    can only concatenate str (not "int") to str —— 运行前你能说出"为什么炸在 + 号
+#    而不是调用处"吗？（注解不拦截）
+# Q2（破坏）：改完再跑，回答两个小问：
+#    a. 把 L34 的 `calc_offer("李四", 35000, "P7", [...])` 改成
+#       `calc_offer("李四", 35000, 7)` —— 输出 dict 的 level 变成什么？报错了吗？
+#    b. 把 L59 的 `validate(...)` 改成 `validate()`（不传任何实参）——
+#       末尾那行「base_salary 类型不符」还在吗？（validate 靠什么才能核对类型）
+# Q3（连接）：__annotations__ 能存注解；__doc__ 能存文档——
+#    装饰器靠的则是 __name__/__doc__ 的"保留"，见 functions/10_decorators.py 的 wraps。

@@ -1,6 +1,16 @@
 """进程 · 创建基础
 
 start/join/is_alive，spawn 下 worker 必须顶层定义（pickle 序列化）。
+
+学习目标
+  1. 能解释为什么 start_location_session 必须定义在顶层：spawn 下把它换成 lambda
+     或 __main__ 块里的局部函数，start() 会报什么错
+  2. 能回答 p1.join() 是"谁在等谁"，并解释输出里 p1 is_alive 先打印 True
+     后打印 False 各发生在什么时刻
+  3. 能解释 daemon 巡检进程为什么只打印"巡检开始"没有"巡检结束"；预判
+     L54 的 daemon=True 改成 False 后输出会多出什么（可用 Q2 实测）
+  4. 能指出输出里主进程与两个子进程 PID 各不相同，并说出进程与线程在
+     "被创建的那个东西"（内存空间）上的本质区别
 """
 
 import multiprocessing as mp
@@ -46,3 +56,11 @@ if __name__ == "__main__":
     print("HR 主进程即将结束，daemon 巡检进程(还剩约5s)将被强制终止")
     # 故意不 join：主脚本一结束 daemon 立刻被杀，看不到它打印"巡检结束"
     # 若 join 了，主进程会傻等 5 秒，daemon 就白设了
+
+# ═══════════ 运行后思考（答案都在上面的输出里，2 分钟） ═══════════
+# Q1（预测）：运行前预测——p1 join 完后 exitcode 是几？两个子进程的 PID
+#    和"HR 主进程 PID"相同还是不同？对照上面的输出核对。
+# Q2（破坏）：把 L54 的 `daemon=True` 改成 `daemon=False` 再跑：输出多出哪两行？
+#    整个进程从"打印完最后一行就退出"变成要再等约几秒？为什么？
+# Q3（连接）：本文件只演示了子进程"正常跑完、exitcode 0"；
+#    02_memory_isolation.py 会追问一个更根本的问题：子进程里改的变量，主进程还能看到吗？

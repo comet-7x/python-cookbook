@@ -1,6 +1,15 @@
 """控制流 · try 语句
 
 基础异常捕获：try / except / else
+
+学习目标
+  1. 能解释 else 块的执行规则，并说出本文件两段 try/except/else 里
+     哪段执行了 else、哪段没有，原因各是什么
+  2. 能预测 parse(None) 走哪个分支、返回什么，并解释为什么抛的是
+     TypeError 而不是 ValueError（float(None) 错在"类型"不在"字符串"）
+  3. 能一句话说出 except Exception 兜底的风险：会把哪类 bug "藏起来"
+  4. 能说清 `1 / 0` 在什么时刻抛错、为什么它后面的 print(result)
+     一行都执行不到
 """
 
 if __name__ == "__main__":
@@ -51,3 +60,13 @@ if __name__ == "__main__":
         print(
             f"兜底捕获: {type(e).__name__}: {e}"
         )  # .__name__ 取异常的类型名（字符串），如 ZeroDivisionError
+
+# ═══════════ 运行后思考（答案都在上面的输出里，2 分钟） ═══════════
+# Q1（预测）：两段「对照」try 里 else 各执行了没有？运行前你能说清原因吗？
+#    parse(None) 会返回什么？为什么它走 TypeError 分支而不是 ValueError 分支？
+# Q2（破坏）：改完再跑，回答两个小问：
+#    a. 把 L18 的 `int("12")` 改成 `int("1x2")` —— 第一行输出从「转换成功」变成什么？
+#    b. 把 L35 的 `int("80")` 改成 `int("abc")` —— 「最终价格」还在吗？
+#       「折扣输入非法」一共打了几遍？
+# Q3（连接）：这里只讲了 try/except/else；finally、异常类型树和
+#    traceback 怎么读，是下一章 exceptions/01_handling.py 的主角。
