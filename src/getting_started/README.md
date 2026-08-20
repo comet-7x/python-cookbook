@@ -35,7 +35,7 @@ Python 是一种解释型、通用编程语言，最初由 Guido van Rossum 于 
 ## 参考
 
 - [Python 官方文档](https://docs.python.org/3/)
-- [What is Python?（官方入门）](https://docs.python.org/3/tutorial/what.html)
+- [What is Python?（官方入门）](https://docs.python.org/3.14/tutorial/index.html)
 
 ### 运行后思考（3 题，2 分钟）
 
