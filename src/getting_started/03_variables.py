@@ -53,7 +53,7 @@ print(f"x={x} y={y}")  # x=20 y=10
 
 
 if __name__ == "__main__":
-    print("04_variables 演示完成")  # 本块只在“直接运行”时执行，见 03_python_syntax.md
+    print("03_variables 演示完成")  # 本块只在“直接运行”时执行，见 02_python_syntax.md
 
 # ═══════════ 运行后思考（答案都在上面的输出里，2 分钟） ═══════════
 # Q1（预测）：运行前别偷看输出——`x = y = 10` 之后紧跟着 `x = 20`，

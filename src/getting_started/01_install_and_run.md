@@ -16,7 +16,7 @@
 ## 1. 安装 Python（装 3.10+ 即可，本仓库用 3.12）
 
 - **macOS**：`brew install python`
-- **Windows**：到 <https://python.org/downloads/> 下载安装器，
+- **Windows**：到 [https://python.org/downloads/](https://python.org/downloads/) 下载安装器，
   **勾选 "Add python.exe to PATH"**（PATH = 系统找程序的地址簿，
   勾了它你才能在任何目录直接敲 `python`）
 - **Linux**：`sudo apt install python3`（发行版自带即可）
@@ -55,7 +55,7 @@ uv sync --dev        # 创建 .venv 并安装开发依赖（当前仅 ruff）
 ## 4. 跑第一个示例
 
 ```bash
-uv run python src/getting_started/04_variables.py
+uv run python src/getting_started/03_variables.py
 ```
 
 看到输出就说明环境通了。之后运行任何示例都是这个套路：
@@ -73,12 +73,12 @@ uv run python src/getting_started/04_variables.py
 
 ## 常用命令
 
-| 命令 | 作用 |
-| --- | --- |
-| `uv run python src/<章>/<文件>.py` | 运行某个示例 |
-| `uv run ruff check --fix .` | 代码检查 + 自动修复 |
-| `uv run ruff format .` | 统一格式化 |
-| `uv sync --dev` | 依赖有变动时重新安装 |
+| 命令                                 | 作用                 |
+| ------------------------------------ | -------------------- |
+| `uv run python src/<章>/<文件>.py` | 运行某个示例         |
+| `uv run ruff check --fix .`        | 代码检查 + 自动修复  |
+| `uv run ruff format .`             | 统一格式化           |
+| `uv sync --dev`                    | 依赖有变动时重新安装 |
 
 ## 常见问题
 
@@ -93,11 +93,11 @@ uv run python src/getting_started/04_variables.py
 
 1. **Q1（预测）**：按第 1、4 节敲完命令后，预测一下：`python --version`
    会打印什么格式（文档只给了 `Python 3.x` 的提示）？
-   `uv run python src/getting_started/04_variables.py` 的第一行输出是什么？
+   `uv run python src/getting_started/03_variables.py` 的第一行输出是什么？
    跑完核对，和你想的一致吗？
 2. **Q2（破坏）**：在仓库根目录敲
-   `uv run python src/getting_started/05_variables.py`（本仓库该目录下只有
-   01~04，没有 05）再跑一次，终端报什么错？错误信息里哪个词最有用？
+   `uv run python src/getting_started/04_variables.py`（本仓库该目录下只有
+   01~03，没有 04）再跑一次，终端报什么错？错误信息里哪个词最有用？
 3. **Q3（连接）**：第 4 节的套路 `uv run python src/<章节目录>/<编号>.py`
-   后面每个文件都要用；下一篇 03_python_syntax.md 开始讲怎么“读”代码，
-   会专门解释 `if __name__ == "__main__":`——也就是 04 文件最末那个写法。
+   后面每个文件都要用；下一篇 02_python_syntax.md 开始讲怎么“读”代码，
+   会专门解释 `if __name__ == "__main__":`——也就是 03 文件最末那个写法。
